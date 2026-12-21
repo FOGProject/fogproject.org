@@ -15,7 +15,9 @@ GitHub Pages serves a preview of `main` at
 <https://fogproject.github.io/fogproject.org/>.
 
 news.fogproject.org redirects to `/news/` with
-`tools/server/news.fogproject.org.nginx`.
+`tools/server/news.fogproject.org.nginx`. Old `/download.php` links need one
+line in the fogproject.org server block:
+`location = /download.php { return 301 /download.html; }`.
 
 ## Edit a page
 
@@ -24,7 +26,7 @@ The pages are HTML files in `content/`: `_index.html` (home), `about.html`,
 pull request. The shared header, navigation and footer are in
 `layouts/_default/baseof.html`.
 
-The download page (`/download/`, and `/download.php` for old links) is built from the latest
+The download page (`/download.html`) is built from the latest
 `FOGProject/fogproject` release by `tools/fetch-release.sh`, which writes
 `data/release.json` at build time. The file is not in git.
 
