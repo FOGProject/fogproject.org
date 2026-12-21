@@ -11,8 +11,8 @@
 # every FOG install asks "am I up to date?" (see that repo's README).
 #
 # First run: run without --apply and read the list. Every "*deleting" line is
-# a file in the web root that the new site does not have (the old download.php
-# is replaced, not deleted). Move anything you want to keep under an excluded
+# a file in the web root that the new site does not have, such as the old
+# download.php. Move anything you want to keep under an excluded
 # path, or add an --exclude, before you use --apply.
 set -eu
 REPO=https://github.com/FOGProject/fogproject.org.git
