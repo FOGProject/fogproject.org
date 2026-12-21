@@ -22,8 +22,8 @@ WEBROOT=${WEBROOT:-/var/www/html/website}
 if [ ! -d "$CHECKOUT/.git" ]; then
     git clone -q --branch site --single-branch "$REPO" "$CHECKOUT"
 fi
-git -C "$CHECKOUT" fetch -q origin site
-git -C "$CHECKOUT" reset -q --hard origin/site
+# cd, not git -C: the server's git (1.8.3 on CentOS 7) predates -C.
+(cd "$CHECKOUT" && git fetch -q origin site && git reset -q --hard origin/site)
 
 dry=--dry-run
 [ "${1:-}" = "--apply" ] && dry=
