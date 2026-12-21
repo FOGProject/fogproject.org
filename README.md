@@ -55,5 +55,4 @@ hugo server
 
 The news posts in `content/news/*.html` were imported from the Ghost blog at
 news.fogproject.org (Ghost 3.42) on 2026-12-21 with `tools/ghost-to-hugo.py`.
-They keep Ghost's rendered HTML. `tools/news-redirects.py` builds the
-redirect pages that keep every old news.fogproject.org URL working.
+They keep Ghost's rendered HTML.
