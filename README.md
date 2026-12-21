@@ -46,6 +46,15 @@ The post body, in markdown.
 It appears at `https://fogproject.org/news/<slug>/` and in the RSS feed at
 `/news/index.xml`.
 
+### Release posts are automatic
+
+Each named FOGProject/fogproject release (`1.9.0`, `1.9.0-RC-1`, not build
+tags like `1.8.1.30`) gets a post, `content/news/fog-<version>-released.md`,
+written by `tools/release-posts.sh` in the `posts` job. Its body is the
+release notes, so write those for readers. Edit the post afterwards like any
+other file. A release triggers the build at once (`fog-release` dispatch);
+the 6-hourly build catches anything missed.
+
 ## Preview locally
 
 ```sh

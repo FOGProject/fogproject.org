@@ -32,10 +32,41 @@ env:
   HUGO_SHA256: b4fab4477743c0f1fcfe85072a71156d78f97e4724f0d8bb3b1b1ff2f53ce3ac
 
 jobs:
+  # Commits a news post for each new named FOG release (tools/release-posts.sh).
+  # A push made with the workflow token starts no new run, so `build` below
+  # checks out main again to pick the post up in this same run.
+  posts:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Write posts for new releases
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          new=$(sh tools/release-posts.sh .)
+          if [ -z "$new" ]; then echo "No new release posts."; exit 0; fi
+          echo "$new"
+          git add content/news
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "News: release post for $(echo "$new" | xargs -n1 basename | tr '\n' ' ')"
+          git push -q origin HEAD:main
+
   build:
+    needs: posts
+    # Runs after `posts`, or without it on a pull request (where it is skipped).
+    if: ${{ !failure() && !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # main again, so a post `posts` just pushed is in this build.
+          ref: ${{ github.event_name != 'pull_request' && 'main' || '' }}
       - name: Install Hugo
         run: |
           curl -fsSL -o "$RUNNER_TEMP/hugo.deb" \
@@ -68,7 +99,7 @@ jobs:
   # Publishes the web server build as one commit on the `site` branch.
   # Kept apart from `build` so the write token never runs the build.
   site:
-    if: github.event_name != 'pull_request'
+    if: ${{ !failure() && !cancelled() && github.event_name != 'pull_request' }}
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -93,7 +124,7 @@ jobs:
           git push -q --force "https://x-access-token:${TOKEN}@github.com/${GH_REPO}.git" site
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: ${{ !failure() && !cancelled() && github.event_name != 'pull_request' }}
     needs: build
     runs-on: ubuntu-latest
     permissions:
