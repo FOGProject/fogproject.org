@@ -11,6 +11,7 @@ zero-second meta refresh; search engines treat that as a permanent move.
 every post has a stub, so those URLs have no single new page.
 """
 import html
+import json
 import os
 import re
 import sys
@@ -26,7 +27,7 @@ STUB = """<!doctype html>
 
 CATCH_ALL = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Moved</title>
-<script>location.replace({base!r});</script>
+<script>location.replace({base_js});</script>
 </head><body><p>FOG Project news moved to <a href="{base}">{base}</a>.</p></body></html>
 """
 
@@ -47,6 +48,8 @@ def main():
             continue
         with open(os.path.join(news, name), encoding="utf-8") as fh:
             text = fh.read()
+        # ghost-to-hugo.py writes front matter as JSON-quoted scalars; Ghost
+        # slugs are plain ASCII, so this match needs no unescaping.
         m = re.search(r'^slug: "([^"]+)"$', text, re.M)
         if not m or not re.search(r"^ghost_id: ", text, re.M):
             continue  # only imported posts ever lived on news.fogproject.org
@@ -57,7 +60,7 @@ def main():
     # Feed readers do not follow a meta refresh; they reach the new feed only
     # if the subscriber updates it. The stub still helps a browser.
     write(os.path.join(out, "rss", "index.html"), STUB.format(url=html.escape(base + "index.xml")))
-    write(os.path.join(out, "404.html"), CATCH_ALL.format(base=base))
+    write(os.path.join(out, "404.html"), CATCH_ALL.format(base=base, base_js=json.dumps(base)))
     print(f"wrote {count} post stubs to {out}")
 
 

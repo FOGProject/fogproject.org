@@ -47,6 +47,9 @@ def main():
             "tags": post_tags.get(post["id"], []),
             "ghost_id": post["id"],
         }
+        if post["type"] == "page":
+            # A Ghost page was never in the post list; keep it out of /news/.
+            front["build"] = {"list": "never"}
         if post["custom_excerpt"]:
             front["summary"] = post["custom_excerpt"]
         # JSON scalars are valid YAML, so json.dumps gives safe quoting.

@@ -11,8 +11,8 @@ pull request. The shared header, navigation and footer are in
 `layouts/_default/baseof.html`.
 
 The download page (`/download.php`) is built from the latest
-`FOGProject/fogproject` release by `tools/fetch-release.sh`. Do not edit the
-version by hand.
+`FOGProject/fogproject` release by `tools/fetch-release.sh`, which writes
+`data/release.json` at build time. The file is not in git.
 
 ## Write a news post
 

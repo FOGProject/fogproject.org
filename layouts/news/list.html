@@ -4,7 +4,7 @@
             <div class="mdl-cell mdl-cell--12-col">
               <h4>News</h4>
               <p><a href="{{ with .OutputFormats.Get "rss" }}{{ .RelPermalink }}{{ end }}">RSS feed</a></p>
-              {{- $pager := .Paginate (where .Pages "Params.page_only" "!=" true) }}
+              {{- $pager := .Paginate .Pages }}
               {{- range $pager.Pages }}
               <article class="news-item">
                 <h5><a href="{{ .RelPermalink }}">{{ .Title }}</a></h5>

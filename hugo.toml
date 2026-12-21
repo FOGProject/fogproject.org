@@ -25,6 +25,6 @@ section = ["HTML", "RSS"]
 unsafe = true
 
 # The ported pages and the imported Ghost posts are .html content files.
-# Hugo refuses HTML content by default since v0.15x; the project writes these.
+# Hugo's default policy blocks text/html content; allow it and markdown only.
 [security]
-allowContent = ['.*']
+allowContent = ['^text/(html|markdown)$']

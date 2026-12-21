@@ -17,12 +17,16 @@ on:
 permissions:
   contents: read
 
+# Deploys queue one at a time; a pull request build gets its own group so it
+# never replaces a pending deploy.
 concurrency:
-  group: pages
+  group: pages-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
   cancel-in-progress: false
 
 env:
   HUGO_VERSION: 0.165.0
+  # From hugo_0.165.0_checksums.txt on the release; change with the version.
+  HUGO_SHA256: b4fab4477743c0f1fcfe85072a71156d78f97e4724f0d8bb3b1b1ff2f53ce3ac
 
 jobs:
   build:
@@ -33,6 +37,7 @@ jobs:
         run: |
           curl -fsSL -o "$RUNNER_TEMP/hugo.deb" \
             "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          echo "${HUGO_SHA256}  $RUNNER_TEMP/hugo.deb" | sha256sum -c -
           sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
       - name: Fetch the latest FOG release
         env:

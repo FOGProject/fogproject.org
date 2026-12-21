@@ -1,5 +1,7 @@
 /public/
 /resources/
 .hugo_build.lock
+# Written at build time by tools/fetch-release.sh.
+/data/release.json
 # A Ghost export holds password hashes and API keys. Never commit one.
 *.ghost.*.json
