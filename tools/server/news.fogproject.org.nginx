@@ -1,0 +1,17 @@
+# news.fogproject.org after the Ghost blog is turned off.
+# Replaces the server block that proxies to Ghost. Keep the existing
+# listen/ssl_certificate lines from that block; only the locations change.
+#
+# Every post moved to the same slug under fogproject.org/news/, so a plain
+# path-keeping 301 covers all of them. Ghost-only URLs go to the news index.
+server {
+    server_name news.fogproject.org;
+    # listen 443 ssl; ssl_certificate ...;   <- keep from the old block
+
+    location = /rss/       { return 301 https://fogproject.org/news/index.xml; }
+    location ^~ /tag/      { return 301 https://fogproject.org/news/; }
+    location ^~ /author/   { return 301 https://fogproject.org/news/; }
+    location ^~ /page/     { return 301 https://fogproject.org/news/; }
+    location ^~ /ghost/    { return 301 https://fogproject.org/news/; }
+    location /             { return 301 https://fogproject.org/news$request_uri; }
+}

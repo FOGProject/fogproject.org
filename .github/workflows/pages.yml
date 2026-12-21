@@ -1,4 +1,7 @@
-# Builds fogproject.org with Hugo and publishes it to GitHub Pages.
+# Builds fogproject.org with Hugo. The `site` branch gets the build for the
+# web server, which pulls it with tools/server/sync-site.sh. GitHub Pages gets
+# a preview copy: fogproject.org itself stays on the web server, because every
+# FOG install calls fogproject.org/version/ (a PHP service).
 # The schedule keeps the download page on the latest FOG release; GitHub
 # turns scheduled runs off after 60 days with no commit, so a release
 # workflow should also send repository_dispatch (type: fog-release).
@@ -52,6 +55,42 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: public
+      - name: Build for the web server
+        if: github.event_name != 'pull_request'
+        run: hugo --gc --minify --baseURL "https://fogproject.org/" -d site-out
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site-out
+          include-hidden-files: true
+
+  # Publishes the web server build as one commit on the `site` branch.
+  # Kept apart from `build` so the write token never runs the build.
+  site:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site-out
+      - name: Push to the site branch
+        env:
+          GH_REPO: ${{ github.repository }}
+          TOKEN: ${{ github.token }}
+        run: |
+          cd site-out
+          git init -q -b site
+          git add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Site build from ${GITHUB_SHA}"
+          # One commit, replaced each time: the server needs only the latest.
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${GH_REPO}.git" site
 
   deploy:
     if: github.event_name != 'pull_request'

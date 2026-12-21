@@ -1,7 +1,21 @@
 # fogproject.org
 
-The FOG Project website, built with [Hugo](https://gohugo.io/) and published
-to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`.
+The FOG Project website, built with [Hugo](https://gohugo.io/) by
+`.github/workflows/pages.yml` on every push to `main`.
+
+## Where it is served
+
+fogproject.org stays on the project web server, because every FOG install
+calls `fogproject.org/version/` (the PHP service in FOGProject/fog-version-check).
+The workflow pushes the built site to the `site` branch, and the server copies
+it into its web root with `tools/server/sync-site.sh` from cron. The copy never
+touches `version/`.
+
+GitHub Pages serves a preview of `main` at
+<https://fogproject.github.io/fogproject.org/>.
+
+news.fogproject.org redirects to `/news/` with
+`tools/server/news.fogproject.org.nginx`.
 
 ## Edit a page
 
@@ -10,7 +24,7 @@ The pages are HTML files in `content/`: `_index.html` (home), `about.html`,
 pull request. The shared header, navigation and footer are in
 `layouts/_default/baseof.html`.
 
-The download page (`/download.php`) is built from the latest
+The download page (`/download/`, and `/download.php` for old links) is built from the latest
 `FOGProject/fogproject` release by `tools/fetch-release.sh`, which writes
 `data/release.json` at build time. The file is not in git.
 
