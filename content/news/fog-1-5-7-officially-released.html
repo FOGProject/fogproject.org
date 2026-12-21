@@ -1,0 +1,10 @@
+---
+title: "FOG 1.5.7 Officially Released"
+slug: "fog-1-5-7-officially-released"
+date: "2019-07-14 17:26:00"
+lastmod: "2019-07-14 17:26:59"
+authors: ["Tom Elliott"]
+tags: []
+ghost_id: "5d2b609984091057007b84ae"
+---
+<p>The FOG Team is proud to announce the immediate availability FOG 1.5.7.</p><p>This release is available for download at:<br><a href="https://github.com/FOGProject/fogproject/archive/1.5.7.tar.gz" rel="noopener noreferrer nofollow">Download from GitHub</a></p><p>For installation instructions please see <a href="https://wiki.fogproject.org/wiki/index.php?title=Installation#Installation_manuals" rel="noopener noreferrer nofollow">https://wiki.fogproject.org/wiki/index.php?title=Installation#Installation_manuals</a> and select your relevant server OS.</p><p>Comparison of 1.5.6 to 1.5.7:<br><a href="https://github.com/FOGProject/fogproject/compare/1.5.6...1.5.7" rel="noopener noreferrer nofollow">https://github.com/FOGProject/fogproject/compare/1.5.6...1.5.7</a></p><p>FOG Server:<br>This release mainly focuses on performance improvements and bug fixes for FOG.</p><p>BUG Fixes:</p><ul><li>Propagate fogproject account rename in the database properly</li><li>Fix PHP version check on Debian upgrade installs</li><li>Repair advanced menu script</li><li>Repair iPXE compilation with HTTPS/SSL certificate support</li><li>Enumerate image size properly</li></ul><p>Improvements:</p><ul><li>Enforce new hostname option to be used on upgrades as well</li><li>Get rid of error in log file when checksum wasn’t downloaded yet</li><li>Silence the ftp_… commands</li><li>Update installer to work on Debian 10 Buster</li><li>Add options to FOGBackup script</li></ul><p>FOG Operating System (FOS):</p><p>BUG Fixes:</p><ul><li>Fix resize/expand issue with NVMe disks</li><li>Add GPT check before trying to set UUID disk and partition information</li></ul><p>Improvements:</p><ul><li>Increase init size to 256 MB</li><li>Add package dosfstools for mkfs.vfat</li><li>Add instructions for building ARM kernels and inits</li><li>Update Kernel (4.19.48)</li></ul>

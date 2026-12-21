@@ -1,0 +1,26 @@
+---
+title: "FOG 1.3.0 RC 37"
+slug: "fog-1-3-0-rc-37"
+date: "2016-12-18 18:21:24"
+lastmod: "2016-12-18 18:21:24"
+authors: ["Tom Elliott"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da05c"
+---
+<!--kg-card-begin: markdown--><p>The FOG Team is proud to announce the immediate availability of the 37<sup>th</sup> release candidate for FOG 1.3.0.</p>
+<h3 id="bugfixes">Bug Fixes:</h3>
+<ul>
+<li>Gantt Chart for login history now works properly.</li>
+<li>OU Selector would not display correctly or show the proper selected OU for the host.</li>
+<li>Invalid Security Token thrown from another module would display as #!ist.  It should have been returned in json format which it will now do.</li>
+<li>LDAP Plugin is now operational from unicode characters containing accents, umlautes, etc... will now work properly.</li>
+<li>Fix ou joining containing the unicode characters as well.</li>
+<li>Snapin Pack snapin command display will not display the file in the command any longer.</li>
+<li>Fixed many other issues within LDAP Plugin that were previously unknown about.</li>
+</ul>
+<h3 id="improvements">Improvements:</h3>
+<ul>
+<li>LDAP Plugin can now accept multiple groups in the form of comma separated list.</li>
+<li>Enable LDAP Login to operate even for bootmenu, otherwise if the user didn't exist previously it would fail.</li>
+</ul>
+<!--kg-card-end: markdown-->

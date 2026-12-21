@@ -1,0 +1,17 @@
+---
+title: "FOG 1.3.0 RC 25"
+slug: "fog-1-3-0-rc-25"
+date: "2016-11-21 11:20:42"
+lastmod: "2016-11-21 11:20:42"
+authors: ["Tom Elliott"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da04e"
+---
+<!--kg-card-begin: markdown--><p>The FOG Team is proud to announce the immediate availability of the 25<sup>th</sup> release candidate for FOG 1.3.0.</p>
+<p>This release addresses a couple installer issues and ensures imaging is still capable.</p>
+<p>Simplified change log follows:</p>
+<p>Fix imaging issue where partition type and format were not being passed.</p>
+<p>Mysql packages (server/client) purely do not need to exist, but we still need php-mysql, php-mysqlnd -- whichever is available.  This ensures that the mysql/mariadb packages are removed from the package list appropriately while maintaining the php-mysql packages the web side needs to do the job.</p>
+<p>Fix redhat repo issue (I think). As most likely the check-update isn't pulling the cached result of the remi repo data causing incorrect versions of php being installed.</p>
+<p>Change package in ubuntu to use php-mysql vs. php-mysqli</p>
+<!--kg-card-end: markdown-->

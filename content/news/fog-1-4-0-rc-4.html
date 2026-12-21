@@ -1,0 +1,63 @@
+---
+title: "FOG 1.4.0 RC 4"
+slug: "fog-1-4-0-rc-4"
+date: "2017-04-08 22:52:46"
+lastmod: "2017-04-08 22:53:52"
+authors: ["Tom Elliott"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da07e"
+---
+<!--kg-card-begin: markdown--><p>The FOG Team is proud to announce the immediate availability of the 4<sup>th</sup> release candidate for FOG 1.4.0.</p>
+<h5 id="bugfixes">BUG Fixes:</h5>
+<ul>
+<li>Fix installlang variable not being stored/set correctly.</li>
+<li>Fix uploads to check if partitions exist to capture.</li>
+<li>Fix plugin installation problem.</li>
+</ul>
+<h5 id="improvements">Improvements:</h5>
+<ul>
+<li>More fail safes added to storage node obtaining code.</li>
+</ul>
+<h5 id="featuresadded">Features Added:</h5>
+<ul>
+<li>Add ability to choose between Image List or only associated image on &quot;Deploy Image&quot; menu item.</li>
+<li>Add rudimentary API system (Needs documentation heavily.)</li>
+</ul>
+<h6 id="basicroutescurrentlyavailable">Basic routes currently Available</h6>
+<h6 id="getdisplay">GET (Display):</h6>
+<ol>
+<li><code>http://fogserver/fog/&lt;class&gt;</code> = list</li>
+<li><code>http://fogserver/fog/&lt;class&gt;/search/&lt;stringtosearch&gt;</code> = search</li>
+<li><code>http://fogserver/fog/&lt;class&gt;/&lt;id&gt;</code> = display class items.</li>
+</ol>
+<h6 id="deleteasitsays">DELETE (As it says)</h6>
+<ol>
+<li><code>http://fogserver/fog/&lt;class&gt;/&lt;id&gt;</code> = delete object</li>
+<li><code>http://fogserver/fog/&lt;host or group&gt;/&lt;id&gt;/cancel</code> = cancel task.</li>
+</ol>
+<h6 id="postcreate">POST (Create):</h6>
+<ol>
+<li><code>http://fogserver/fog/&lt;class&gt;/create</code> = Create new item. (Not operational yet)</li>
+</ol>
+<h6 id="puteditupdate">PUT (Edit/Update)</h6>
+<ol>
+<li><code>http://fogserver/fog/&lt;class&gt;/&lt;id&gt;/&lt;edit or update&gt;</code> = make change</li>
+</ol>
+<ul>
+<li>Requires body json data in form of relevant object to update.</li>
+</ul>
+<ol start="2">
+<li><code>http://fogserver/fog/&lt;host or group&gt;/&lt;id&gt;/task</code> = set item in tasking.</li>
+</ol>
+<ul>
+<li>Requires body json data in form:<br>
+Minimum:</li>
+</ul>
+<pre><code>{
+    taskTypeID: &lt;validtaskid&gt;
+}
+</code></pre>
+<h6 id="requiredsentinformation">Required sent information:</h6>
+<p>fog-api-token must be passed as a header with the equivalent name. Token can be found in <code>FOG Configuration Page-&gt;FOG Settings-&gt;API Settings-&gt;FOG_API_TOKEN</code>.<br>
+Basic authentication passed using valid fog user and password.</p>
+<!--kg-card-end: markdown-->

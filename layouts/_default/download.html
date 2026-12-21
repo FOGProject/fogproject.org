@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{- /* data/release.json is written by tools/fetch-release.sh at build time. */ -}}
+{{- $r := hugo.Data.release }}
+{{- $date := time.AsTime $r.published }}
+        <div class="mdl-layout__tab-panel is-active" id="download">
+          <section class="section--center mdl-grid mdl-grid--no-spacing">
+            <div class="mdl-cell mdl-cell--12-col">
+              <h5>Getting FOG Project</h5>
+              The latest release of FOG Project is <b>{{ $r.tag }}</b>, released {{ $date.Format "January 2, 2006" }}.
+              <br><br>
+              At this time, a FOG server installation is only supported on a computer running Linux. We recommend using a Long Term Support distribution meant for servers, such as <a href="https://ubuntu.com/">Ubuntu</a>, <a href="https://www.debian.org/">Debian</a>, <a href="https://rockylinux.org/">Rocky</a> or <a href="https://almalinux.org/">Alma Linux</a>. We also recommend installing FOG Project inside a virtual machine, to aide in easy backups and upgrades.
+              <br><br>
+              <h6>Downloading</h6>
+              You can download a pre-packaged tarball of the latest release of FOG Project, v{{ $r.tag }}, from <a href="https://api.github.com/repos/FOGProject/fogproject/tarball/{{ $r.tag }}">TAR.GZ</a> or <a href="https://api.github.com/repos/FOGProject/fogproject/zipball/{{ $r.tag }}">ZIP</a>.
+              <br>
+              Please verify that your download matches one of the following checksums:
+              <pre><code class="shell">md5:  {{ $r.md5 }}         fogproject-{{ $r.tag }}.tar.gz<br>sha1: {{ $r.sha1 }} fogproject-{{ $r.tag }}.tar.gz</code></pre>
+              <h6>Installing</h6>
+              To install FOG Project, an internet connection is <b>required</b>. During installation, it will download other binaries and install any needed dependencies. More detailed guides can be found in the <a href="https://docs.fogproject.org">docs</a>, however, installation is as simple as extracting the tarball and running the install script:
+              <pre><code class="shell">tar -xzvf fogproject-{{ $r.tag }}.tar.gz<br>cd fogproject-{{ $r.tag }}/bin<br>sudo ./installfog.sh</code></pre>
+              <h6>Next Steps</h6>
+              Once installed, check out the <a href="https://docs.fogproject.org">docs</a> for more information and guides. If you need help head over to the <a href="https://forums.fogproject.org">forums</a>.
+              <br><br>
+            </div>
+          </section>
+        </div>
+{{ end }}

@@ -1,0 +1,68 @@
+---
+title: "FOG 1.3.0 RC11"
+slug: "fog-1-3-0-rc11"
+date: "2016-09-25 17:10:25"
+lastmod: "2016-09-25 17:10:25"
+authors: ["Tom Elliott"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da041"
+---
+<!--kg-card-begin: markdown--><p>The FOG Team is proud to announce the immediate availability of the eleventh release candidate for FOG 1.3.0.</p>
+<p>This release candidate addresses issues that were raised by users from their use of the tenth release candidate.</p>
+<p>A changelog is available for this from RC-10 and is as follows:</p>
+<p>Improve/Change -- Stack queries so as to allow proper inserts/destroys without too large a query to manage</p>
+<p>Cleanup method calling throw for ldap plugin. Get our resource items without passing the connection as its not expected. Commonize calls to elements by way of new methods that handle the common things between a bindDN connection and a non bound DN connection</p>
+<p>Cleanup the required items so we have more proper required items. Use an object oriented call path within our ldap plugin class so we can call itself for items without continually adding ldapconn</p>
+<p>Many fixes/tweaks to ldap plugin and theoretically all is working now</p>
+<p>Fix issue where object would be removed, but the element would still remain in the db (unassociated but still)</p>
+<p>PSR a few more files</p>
+<p>Cleanup db calls from storage group to get information particularly useful for client count.</p>
+<p>Fix replication issues</p>
+<p>Fix count issue</p>
+<p>Fixup ldapmanager schema definition to what I currently see in db for ldapserver's table</p>
+<p>work out more assumptions and other issues</p>
+<p>Fixup typo'd function call and revert to storing to db<br>
+Fix users table to be appropriately unique keys. Try ldap without creating a new user object</p>
+<p>Cosmetic fixing to ldap info.</p>
+<p>More typo fixes and hopeful tweaks for ldap plugin</p>
+<p>Fix typo on echo -e line</p>
+<p>Fix group updating module issues. Fix a couple found typos. Fix insertBatch/destroy/update issues on key not being properly cleaned up</p>
+<p>Address non existing inventory object on new hosts registering / updating inventory.</p>
+<p>doMembers function uses distinct now</p>
+<p>Add a distinct method for faster scanning/searching for items particularly useful for groups</p>
+<p>Fix more ldap stuff</p>
+<p>Update ldap a bit more</p>
+<p>Fix session setting. Start psr work on fogftp</p>
+<p>PSR FOGCore, clientupdater and manager, and dircleaner and manager. Cleanup fogcore session variable getters to use a single request instead of many individual requests</p>
+<p>PSR image class. Cleanup a little more the ldap plugin</p>
+<p>Add php-ldap to the config package installations. Clean up a couple typo's in the ldap class</p>
+<p>Add the initial elements @george1421 was working on and clean up the ldap plugin to be PSR'd as well</p>
+<p>PSR FOGCron class</p>
+<p>Finish PSR on host class</p>
+<p>Work on psring host class. Use cleaner method to get individualized host data. (We can pull in other class items to an object as long as there's only one bit of data, so now using class in host load get get screen and timeout information.</p>
+<p>Fix export issues on report page.</p>
+<p>Present more informative error message to the user in regards to file replications</p>
+<p>Fix replication issues due to only finding one group member. Fix logging issues due to invalid comparisons. Fix location checkbox holder/setter.</p>
+<p>Don't do an exact check on -1</p>
+<p>Fix hash not setting in the use cases of location plugin</p>
+<p>Fix printer adding properly checking printertype variable</p>
+<p>Fix hash setting on update again</p>
+<p>Hopefully fix strange error potentials on snapins</p>
+<p>Fix time in the past issue</p>
+<p>Prevent printers from sending to the client if the type field is not set (or any access to the printer). Attempt to prevent snapins from updating hash if no file is uploaded or added</p>
+<p>Fixup reference cleaners</p>
+<p>Remove debug method call in db class</p>
+<p>Hopefully address xp/vista legacy imaging type</p>
+<p>Remove the isavailable checks on hunch it's causing more bad than good still</p>
+<p>Lessen url calls for browser stuff in dashboard page. Won't necessarily fix load issues persay, but every little bit can most definitely help.</p>
+<p>Update kernel configs to 4.7.3</p>
+<p>Use fogcore as caller of debug function in currentDb check.</p>
+<p>Don't blank mysql host if defined as 127.0.0.1</p>
+<p>Fix enforce not setting properly</p>
+<p>Readd destroy to ondemand pm tasks.</p>
+<p>Fix action to use restart over reboot</p>
+<p>Fix issues with pm sending wol requests. Fix so greenfog doesnt error out.</p>
+<p>Finish psr/cleanup on fogmanagercontroller</p>
+<p>Fix searching so it will work properly</p>
+<p>Use prepared variables in manager controller to help prevent sql exploit potentials</p>
+<!--kg-card-end: markdown-->

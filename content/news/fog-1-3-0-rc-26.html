@@ -1,0 +1,32 @@
+---
+title: "FOG 1.3.0 RC 26"
+slug: "fog-1-3-0-rc-26"
+date: "2016-11-25 20:13:53"
+lastmod: "2016-11-25 20:13:53"
+authors: ["Tom Elliott"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da04f"
+---
+<!--kg-card-begin: markdown--><p>The FOG Team is proud to announce the immediate availability of the 26<sup>th</sup> release candidate for FOG 1.3.0.</p>
+<p>This release addresses a couple installer issues, improves upon gui display among other things.</p>
+<p>Simplified change log follows:</p>
+<p>Only show our actionbox if we have data to run through</p>
+<p>Fix issue with security displaying to console in browser.</p>
+<p>Pipe 'yes' into 'gdisk' to answer any question asked</p>
+<p>More cleaned up ajax handling</p>
+<p>Only add items to the additional via addRemItem if there is data to add or remove to begin with</p>
+<p>Use ajax for list/search nearly entirely so people can still move around with little issue.  Dynamic updates make it much simpler too.</p>
+<p>Lessen url calls even for false tasking</p>
+<p>Allow copybackold to be an optional choice. It will default, now, to not copy back data, which will hopefully prevent 'bleedover' issues.</p>
+<p>Increase window size to 20 from 5 (so things can happen a little bit faster.)  Use native calls over url for the snapinhash daemon.</p>
+<p>Update ipxe files to latest pull.</p>
+<p>Fix up the snapin service to only care about -1 and null hash values.</p>
+<p>Add FOGSnapinHash service to FOG as hashing/blocking in the snapin client can be very problematic.  This should separate that action</p>
+<p>Try limiting recursive loops</p>
+<p>Fix location association issue in dev-branch.</p>
+<p>Address things in bootmenu to lessen sql calls by a lot.</p>
+<p>Unset all the directory iterator stuff to try to not use many many files.</p>
+<p>Repopulate our required fields in a recursive manner so we don't have to continually load the resources over and over considering we essentially have the db at our disposal in a single query.</p>
+<p>Cleanup the fog controller stuff a bit</p>
+<p>Fix issue with location isFTP issue in the location plugin.</p>
+<!--kg-card-end: markdown-->

@@ -1,0 +1,22 @@
+---
+title: "FOG 1.3.0 RC 23"
+slug: "untitled"
+date: "2016-11-10 19:35:41"
+lastmod: "2016-11-10 19:35:52"
+authors: ["Tom Elliott"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da04c"
+---
+<!--kg-card-begin: markdown--><p>The FOG Team is proud to announce the immediate availability of the 23<sup>rd</sup> release candidate for FOG 1.3.0.</p>
+<p>This release addresses an issue in regards to fog client and server communications.  Change log:</p>
+<p>Fix alter user syntax to always set native password to the value in snmysqlpass variable (this should work the same even if empty. The query will only run in certain versioning cases anyway</p>
+<p>Fix client redirect page to redirect properly.</p>
+<p>Cleanup comments for other classes. make sure the licenses links are accurate</p>
+<p>Comment heavy additions. No major code base changes besides a simple boolean check and changing from reflective calling to implicit class calling.</p>
+<p>Only remove snapin/images that are no longer valid, not those that are not replicate/enabled stuff.</p>
+<p>Fix isenabled on snapin creation not being set properly. Rework the snapin group association class to be more clean and definitive and ensure things happen properly with them. Send data should receive the unencoded array so for invalid hosts we still send data the client would like to see.</p>
+<p>More tweakin so as to not give out info but not log non-user passed logins</p>
+<p>Proper buildup of http query. A blank password or blank user should not prevent reporting, only a blank user should.</p>
+<p>Fix issue from location plugin throwing an error.</p>
+<p>Fix issues on config page where mac list was not presenting properly when submitting. Fix the kernel update info screen. As a part of the work to fix mac/kernel stuff finished cleanup of fog config page.</p>
+<!--kg-card-end: markdown-->

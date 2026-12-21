@@ -1,0 +1,30 @@
+---
+title: "FOG 1.3.0 RC 22"
+slug: "fog-1-3-0-rc-22"
+date: "2016-11-09 22:45:22"
+lastmod: "2016-11-09 22:45:22"
+authors: ["Tom Elliott"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da04b"
+---
+<!--kg-card-begin: markdown--><p>The FOG Team is proud to announce the immediate availability of the 22<sup>nd</sup> release candidate for FOG 1.3.0.</p>
+<p>This release seems rather large but a majority of the things performed were more of iterative items to try solving some bugs with deploy issues in particular with location plugin (albeit they could happen without location too).  Change Log:</p>
+<p>Fix issues on config page where mac list was not presenting properly when submitting.  Fix the kernel update info screen. As a part of the work to fix mac/kernel stuff finished cleanup of fog config page.</p>
+<p>Forcibly say true to any task at this point</p>
+<p>Ensure only nodes that have slots available are entered as enabled.</p>
+<p>Ensure location stuff will still work by ensuring our data is always specified as needed</p>
+<p>Fix plugin page not loading properly</p>
+<p>When we return we shouldn't have the data returned in json encoded format.  This just ensures it's passed properly</p>
+<p>Better handling of errors being thrown in the case of requestClientInfo versus client call throws.</p>
+<p>More lessing url calls to limit potential pitfals.  Improve storage group info so we more dynamically get the visibility status without checking url availability as it just causes more problmes than it's worth to fix.  Fixup replication issue<br>
+Ensure we merge the ennodeids variable rather than try union<br>
+Use get instead of forcing nodes to load everything on initial calling<br>
+Convert MB/s to mpbs directly within the bandwidth call to limit where the data is coming from to a more singular source.  Change the client update time to use 5 seconds rather than bandwidthtime as it just makes that many more calls to the server/nodes which is probably not needed that often.</p>
+<p>Fix error throwing issue if wakeEmUp has invalid mac's passed.  We shouldn't fatally error, just return<br>
+More cleanly fix up the destructors so as to speed up the clean and return</p>
+<p>More fixing to dashboard js function.</p>
+<p>Fixup url timeouts even more properly.  Try to ensure our available returns faster.</p>
+<p>Attempt lessening url calls and cleanup properly</p>
+<p>Fix a couple typos, rebub as rc 21</p>
+<p>Fix conflict file merge. Repup 1.3.0-RC-21</p>
+<!--kg-card-end: markdown-->

@@ -1,0 +1,28 @@
+---
+title: "FOG 1.4.1 Officially Released"
+slug: "fog-1-4-1-officially-released"
+date: "2017-05-31 17:38:40"
+lastmod: "2017-05-31 17:42:35"
+authors: ["Tom Elliott"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da08c"
+---
+<!--kg-card-begin: markdown--><p>The FOG Team is proud to announce the immediate availability of FOG 1.4.1. This release fixes bugs found within 1.4.0's release.</p>
+<p>This release is available for download at:<br>
+<a href="https://github.com/FOGProject/fogproject/releases/download/1.4.1/fog_1.4.1.tar.gz">Download from GitHub</a><br/><br>
+<a href="https://sourceforge.net/projects/freeghost/files/latest/download">Download from Sourceforge</a></p>
+<p>For installation instructions please see <a href="https://wiki.fogproject.org/wiki/index.php?title=Installation#Installation_manuals">https://wiki.fogproject.org/wiki/index.php?title=Installation#Installation_manuals</a> and select your relevant server OS.</p>
+<p>For any issues you may encounter, please report the issue on the forums <a href="https://forums.fogproject.org/">https://forums.fogproject.org/</a>.</p>
+<h5 id="bugfixes">Bug Fixes:</h5>
+<ul>
+<li>Fix potential for divide by 0 issue.</li>
+<li>Fix storage being set improperly on taskings due to multiple variables being applied.</li>
+<li>Use custom patched form of ipxe.efi binaries to hopefully address problem with Gen 2 HyperV not able to PXE Boot.</li>
+<li>Fix report loading by allowing unlimited time to gather data sets.</li>
+<li>Fix slashes being escaped consistently causing potential large data being added to simple updates.</li>
+<li>Fix group taskings to generate tasks for non-init needed taskings such as memtest.</li>
+<li>Fix multicast manager not correctly applying the in progress state.</li>
+<li>Fix group ou definition not getting the proper ou data pulled in.</li>
+<li>Fix multicast in inits to ensure mcast-rdv-address points at fog server if no rdv point is established.</li>
+</ul>
+<!--kg-card-end: markdown-->

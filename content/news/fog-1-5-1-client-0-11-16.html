@@ -1,0 +1,50 @@
+---
+title: "FOG 1.5.1 Officially Released and FOG Client v0.11.16 Officially Released"
+slug: "fog-1-5-1-client-0-11-16"
+date: "2018-04-10 04:28:00"
+lastmod: "2018-04-10 04:35:22"
+authors: ["Tom Elliott"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da09e"
+---
+<!--kg-card-begin: markdown--><p>The FOG Team is proud to announce the immediate availability FOG 1.5.1. With this also comes a new official release of the FOG Client to v0.11.16.</p>
+<p>This release is available for download at:<br>
+<a href="https://github.com/FOGProject/fogproject/archive/1.5.1.tar.gz">Download from GitHub</a></p>
+<p>For installation instructions please see <a href="https://wiki.fogproject.org/wiki/index.php?title=Installation#Installation_manuals">https://wiki.fogproject.org/wiki/index.php?title=Installation#Installation_manuals</a> and select your relevant server OS.</p>
+<p>For any issues you may encounter, please report the issue on the forums <a href="https://forums.fogproject.org/">https://forums.fogproject.org/</a>.</p>
+<h4 id="fogserver">FOG Server</h4>
+<p>This release mainly focuses on performance improvements and bug fixes fog the FOG GUI.</p>
+<h5 id="bugfixes">BUG Fixes:</h5>
+<ul>
+<li>Ensure manager has data variable set to prevent potential erroneous errors being thrown.</li>
+<li>Fix membership tabs causing major performance slowdowns.</li>
+<li>Fix deploy elements causing major performance slowdowns.</li>
+<li>Die if insertId is unable to be called.</li>
+<li>More statically control webroot for route as we always go through <code>/fog/</code></li>
+<li>Fix delete all powermanagement tasks from group page.</li>
+<li>Fix a few ldap plugin issues.</li>
+<li>Add and fix online checking of storage nodes.</li>
+<li>Fix timeout display on snapin edit page.</li>
+<li>Fix export and fogbackup script errors.</li>
+<li>Ensure multicast session creation sets host count as client count if none is set.</li>
+<li>Attempt at fixing random element adding/removing from objects, (e.g. hosts added to group)</li>
+<li>Remove auto-encrypt text from ad password setting.</li>
+</ul>
+<h5 id="improvements">Improvements:</h5>
+<ul>
+<li>Dashboard page updates for bandwidth much less resource intensive.</li>
+<li>Dashboard page now shows time based rather than point based count, so 2 minute display actually displays 2 minutes of data, not 120 points of data.</li>
+<li>Speed up membership and deploy tabs.</li>
+<li>PHP Version installation on debian/ubuntu should not be forcibly set, this allows users to use php versions they want rather than always setting to 7.0 (if it is installable) during installation.</li>
+</ul>
+<h3 id="fogclient">FOG Client</h3>
+<h5 id="bugfixes">BUG Fixes:</h5>
+<ul>
+<li>Set correct client version on Linux and Mac</li>
+</ul>
+<h5 id="newfeatures">New Features</h5>
+<ul>
+<li>New generalized notification message for snapins.</li>
+</ul>
+<p><a href="https://github.com/FOGProject/fogproject/compare/1.5.0...1.5.1">Comparison 1.5.0 to 1.5.1</a></p>
+<!--kg-card-end: markdown-->

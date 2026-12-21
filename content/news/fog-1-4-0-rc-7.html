@@ -1,0 +1,28 @@
+---
+title: "FOG 1.4.0 RC 7"
+slug: "fog-1-4-0-rc-7"
+date: "2017-04-21 14:18:25"
+lastmod: "2017-04-21 14:18:25"
+authors: ["Tom Elliott"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da082"
+---
+<!--kg-card-begin: markdown--><p>The FOG Team is proud to announce the immediate availability of the 7<sup>th</sup> release candidate for FOG 1.4.0.</p>
+<h5 id="bugfixes">BUG Fixes</h5>
+<ul>
+<li>Fix error thrown for http_build_query from fogpage formAction builder.</li>
+<li>Fix EBRFileName function from throwing error as we have more direct checks.</li>
+<li>Fix Pending MAC link on dashboard page to route to the proper report.</li>
+<li>Fix Security token setting that was reverted in RC 6 so key is still updated and more accurate timing allowed for token updates.</li>
+</ul>
+<h5 id="improvement">Improvement</h5>
+<ul>
+<li>Follow OWASP recommendations for User authentication checking so as to not give away where a problem might be occurring allowing an attacker to know what portion was failed.</li>
+<li>Update init's to Buildroot stable 2017.02.01 instead of the RC version as was used earlier.</li>
+<li>Generalize UUID information more accurately instead of relying on matching disk names.</li>
+</ul>
+<h5 id="featuresadded">Features Added</h5>
+<ul>
+<li>Log source address failing to login for slack and pushbullet login failure events.</li>
+</ul>
+<!--kg-card-end: markdown-->

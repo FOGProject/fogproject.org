@@ -1,0 +1,13 @@
+---
+title: "FOG 1.3.0 RC 32"
+slug: "fog-1-3-0-rc-32"
+date: "2016-12-09 20:41:40"
+lastmod: "2016-12-09 20:41:40"
+authors: ["Tom Elliott"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da057"
+---
+<!--kg-card-begin: markdown--><p>The FOG Team is proud to announce the immediate availability of the 32<sup>nd</sup> release candidate for FOG 1.3.0.</p>
+<p>This fixes snapin and image primary group setting. Particularly, it will define the primary group properly in the case one is not already defined. It will not require double entry to set the primary group after fresh import either.</p>
+<p>Should address issue with slow FTP Image size getting at least partially. It was slowed, quite significantly, as it was translating the returned data into a double. This conversion took a bit longer as there was numerical and alphabetical data and we needed to parse all of it.</p>
+<!--kg-card-end: markdown-->

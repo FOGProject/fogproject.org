@@ -1,0 +1,22 @@
+---
+title: "FOG Client v0.9.8"
+slug: "fog-client-v0-9-8"
+date: "2015-12-08 04:01:28"
+lastmod: "2015-12-08 19:41:13"
+authors: ["Joe Schmitt"]
+tags: []
+ghost_id: "5bf82e604fa3953a407d9ff9"
+---
+<!--kg-card-begin: markdown--><p>Version 0.9.8 of the client has been released.</p>
+<h5 id="changelog">Change Log</h5>
+<p>Bug Fixes:</p>
+<ul>
+<li>Service controller would stall</li>
+</ul>
+<p>The issue of a stalling service control had a couple effect, some of which you may have encountered</p>
+<ul>
+<li>Network interface unavailable for 1-2 minutes after boot (common on VMs)</li>
+<li>Authentication would not run after a delayed interface start</li>
+<li><code>net start fogservice</code> would fail or take a long time</li>
+</ul>
+<!--kg-card-end: markdown-->

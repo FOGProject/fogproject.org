@@ -1,0 +1,13 @@
+{{ define "main" }}
+        <div class="mdl-layout__tab-panel is-active" id="news">
+          <section class="section--center mdl-grid mdl-grid--no-spacing">
+            <article class="mdl-cell mdl-cell--12-col news-post">
+              <h4>{{ .Title }}</h4>
+              <small>{{ .Date.Format "January 2, 2006" }}{{ with .Params.authors }} · {{ delimit . ", " }}{{ end }}</small>
+              {{- /* Imported Ghost HTML uses root-relative links (/content/images/, /news/);
+                     prefix them so they also resolve under a project-page preview path. */}}
+              {{ .Content | replaceRE `(src|href)="/([^/])` (printf `$1="%s$2` ("" | relURL)) | safeHTML }}
+            </article>
+          </section>
+        </div>
+{{ end }}

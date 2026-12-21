@@ -1,0 +1,32 @@
+---
+title: "FOG Client v0.9.5"
+slug: "fog-client-v0-9-5"
+date: "2015-09-11 20:28:29"
+lastmod: "2015-09-11 20:38:12"
+authors: ["Joe Schmitt"]
+tags: []
+ghost_id: "5bf82e604fa3953a407d9ff2"
+---
+<!--kg-card-begin: markdown--><p>After a long two months v0.9.5 of the client has been released. With this comes mostly bug fixes and a few new additions.</p>
+<h5 id="bugs">Bugs</h5>
+<ul>
+<li>Could not add network printers</li>
+<li>HostnameChanger would spam Window's logs for activate directory requests</li>
+<li>HostnameChanger would not properly unjoin Activate Directory, leaving the old hostname in AD</li>
+<li>Client would ignore the checkin time set by the server</li>
+</ul>
+<h5 id="newfeatures">New Features</h5>
+<ul>
+<li>Display the client version when hovering over the tray</li>
+<li>Official release of the Debugger</li>
+<li>PrinterManagerHelper, which displays the settings needed to add a TCP/IP printer to FOG.</li>
+</ul>
+<hr>
+<h5 id="thedebugger">The Debugger</h5>
+<p><a href="https://github.com/FOGProject/fog-client/releases/download/0.9.5/Debugger.exe">https://github.com/FOGProject/fog-client/releases/download/0.9.5/Debugger.exe</a><br>
+With v0.9.5 comes an official build of the Debugger, a tool commonly used on the forums for debugging issues with the client. Up until now, when a person experienced an issue, we would build them a new copy of the Debugger. Now it is easily accessible, and is a single file (as opposed to several files zipped together).</p>
+<p>This tool allows you to run a client module in Debug mode. This will output a significantly increased amount of information. We hope it won't need to be used often, but when needed, it has proven to be quite helpful with tracking down bugs. More will be posted in the wiki later concerning specific usage of the Debugger.</p>
+<h5 id="printermanagerhelper">PrinterManager Helper</h5>
+<p><a href="https://github.com/FOGProject/fog-client/releases/download/0.9.5/PrinterManagerHelper.exe">https://github.com/FOGProject/fog-client/releases/download/0.9.5/PrinterManagerHelper.exe</a><br>
+Printers are a pain. Even as someone who developed the client's PrinterManager, TCP/IP printers are quite difficult to integrate with FOG (or any deployment solution for that matter). For this reason we have introduced PrinterManager Helper. Simply run the tool on a machine with the desired TCP/IP printer already installed, and it will provide all of the information you need to integrate it with FOG. No more guessing and checking. More will be posted in the wiki later about using this tool and integrating printers.</p>
+<!--kg-card-end: markdown-->

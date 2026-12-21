@@ -1,0 +1,43 @@
+---
+title: "FOG 1.3.0 RC 24"
+slug: "fog-1-3-0-rc-24"
+date: "2016-11-20 17:49:17"
+lastmod: "2016-11-20 17:49:17"
+authors: ["Tom Elliott"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da04d"
+---
+<!--kg-card-begin: markdown--><p>The FOG Team is proud to announce the immediate availability of the 24<sup>th</sup> release candidate for FOG 1.3.0.</p>
+<p>This release addresses various minor bugs and tweaks.  Particularly in regards to installation.  Among these things, while many files were edited, little has been &quot;put in place&quot;, it's just code so when time comes to switch all will be that bit easier.</p>
+<p>Simplified change log follows:</p>
+<p>Start all of our manager classes to have their install methods. Again NONE of them are in use on the core stuff yet, just a more clean approach to ensure a nice switch over to schema handling<br>
+2ea73cd Adding the bit's a bit further in with regards to install/uninstall methods. Commonize the uninstall method in fogmanagercontroller</p>
+<p>Add the install and uninstall method for the sql stuff.</p>
+<p>Cleanup work for the location plugin, just to make it nicer and hopefully more followable.</p>
+<p>Add a bit more security headers as per owasp suggestions (may contain some unexpected issues but they can be addressed). Add the create table method into an operational element and move the location plugin to use this new setup as an initial test</p>
+<p>More sql cleanups</p>
+<p>Use class field relationships on images as 4 queries per each image is just WAY too much</p>
+<p>Add safety checks for macs in regards to WOL functionality.</p>
+<p>Fix issues with multicast to address #140. Cleanup email reporting.</p>
+<p>Hopefully ensure we only get associated macs if the parse mac list returns data.</p>
+<p>Fix typo on powermanagement wake on lan function.</p>
+<p>Cleanup the variable in the case it's constantly being populated.</p>
+<p>Fix issue with tipsy by setting min width and max width. Also remove all the fog based tipsy css stuff so as to lessen code and use the default information.</p>
+<p>Fix Ondrej repo changes for ubuntu installation.</p>
+<p>Should always delete the file (even if it doesn't exist)</p>
+<p>LDAP for ubuntu needs to be in similar format to FPM apparently.</p>
+<p>Die out if DB is not connected using a 406 code (not acceptable).</p>
+<p>Report and exit if DB is not able to be connected</p>
+<p>Final cleanup work. DB stuff will display with useful information in the service logs and continue when the db is reconnected.</p>
+<p>This should maintain php5-fpm for debian</p>
+<p>Fix missed issue with construct check</p>
+<p>Fix up logging of services to be maintained properly, even if DB is cut out.</p>
+<p>Fix issue with starting multicastmanager service</p>
+<p>Fix issues with counting on group activity. Fix loading issues.</p>
+<p>Finish cleanup of printer management page</p>
+<p>Fix php-fpm so it's trying to use php5.6-fpm for ubuntu with php 5.</p>
+<p>Perform, more or less, same for index caller (all/list) as search post does now.</p>
+<p>Use a singular searchPost instead of multiples unless needed elsewhere. This should help with debugging and limit errors on edits later on.</p>
+<p>Comment the rest of the files in lib/fog and cleanup as needed.</p>
+<p>Setup available timeout to 2 seconds as default.</p>
+<!--kg-card-end: markdown-->

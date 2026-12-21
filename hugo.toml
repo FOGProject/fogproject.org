@@ -1,0 +1,30 @@
+# fogproject.org. The workflow passes --baseURL from the Pages settings,
+# so this value is only the local default.
+baseURL = "https://fogproject.org/"
+locale = "en-us"
+title = "FOG Project"
+disableKinds = ["taxonomy", "term"]
+
+[params]
+description = "A free open-source network computer cloning and management solution"
+
+# Imported Ghost posts keep their old slug: news.fogproject.org/<slug>/
+# becomes fogproject.org/news/<slug>/.
+[permalinks]
+news = "/news/:slug/"
+
+[pagination]
+pagerSize = 20
+
+[outputs]
+home = ["HTML"]
+section = ["HTML", "RSS"]
+
+[markup.goldmark.renderer]
+# Page bodies and imported posts are HTML written by the project, not by visitors.
+unsafe = true
+
+# The ported pages and the imported Ghost posts are .html content files.
+# Hugo refuses HTML content by default since v0.15x; the project writes these.
+[security]
+allowContent = ['.*']

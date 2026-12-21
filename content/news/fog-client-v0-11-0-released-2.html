@@ -1,0 +1,59 @@
+---
+title: "FOG Client v0.11.0 Released"
+slug: "fog-client-v0-11-0-released-2"
+date: "2016-06-19 22:12:23"
+lastmod: "2016-06-20 02:38:03"
+authors: ["Joe Schmitt"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da02d"
+---
+<!--kg-card-begin: markdown--><p>Version 0.11.0 of the client has been released.</p>
+<h4 id="changelog">Change Log</h4>
+<h6 id="bugfixes">Bug fixes</h6>
+<ul>
+<li>Mac client now has PATH for snapins</li>
+<li>Corrections to domain binding process on Mac</li>
+<li>Windows tray notifications now work</li>
+<li>Client now waits for critical services to start on Windows 10</li>
+<li>Default printer can now be set</li>
+<li>Network server and TCP/IP printers are now added more consistently</li>
+</ul>
+<h6 id="newfeatures">New features</h6>
+<ul>
+<li>PowerManagement module replaces GreenFOG</li>
+<li>Change default server address to <code>fogserver</code></li>
+<li>DisplayManager has been re-added</li>
+<li>Faster PrinterManager</li>
+<li>PrinterManager now removes duplicates automatically</li>
+<li>PrinterManager will now automatically apply configuration files as needed</li>
+<li>Snapin option to hide details from client log</li>
+<li>Snapin option to have a timeout. If the snapin takes longer than the timeout, the process is ended</li>
+<li>SmartInstaller now logs to fog.log during updates</li>
+<li>Mac tray application for notifications on OS X</li>
+<li>Command line switches for the Smart Installer</li>
+</ul>
+<h4 id="powermanagementmodule">PowerManagement Module</h4>
+<p>When evaluating how GreenFOG was being used, we came to the conclusion that there was room for significant improvements to the entire module. We believe this new module will achieve what we always wanted from GreenFOG: scheduled power management of your entire network. This module lets you define for each host, or group, a CRON schedule for power operations and the ability to execute power operations on demand. <strong>Note: Your hosts must be set to allow WOL packets inorder for the startup tasks to work</strong></p>
+<h6 id="crontasks">CRON Tasks</h6>
+<p>Wake On Lan, Shutdown, and Reboot tasks can be scheduled using CRON. In the below screenshot, a host is set to shutdown every Friday at 00:00, and turn on every Monday at 06:30. If you are new to CRON, there are many sites to help you create schedules, such as <a href="http://crontab.guru/">CronTab.Guru</a> which will show you what a CRON expression means in english.<br>
+<img src="/content/images/2016/06/PowerManagementCRON.png" alt="PowerManagement CRON Example"></p>
+<h6 id="ondemandtasks">On Demand Tasks</h6>
+<p>Wake On Lan, Shutdown, and Reboot tasks can be set to run immediately. In the below screenshot, by clicking the Add button, the host will immediately Shutdown as soon as it contacts the FOG server, which depends on your checkin time configuration. On Demand tasks can be applied to a single host, or an entire group.<br>
+<img src="/content/images/2016/06/PowerManagementOnDemand.png" alt="PowerManagement On Demand Example"></p>
+<h6 id="howitinteractswithloggedonusers">How it interacts with logged on users</h6>
+<p>If a person is using a computer when a shutdown or reboot task is set to run, they will be prompted by a dialog. They can choose to abort the operation if they are not yet finished working. After aborting, that power task is ignored and will not prompt them again.</p>
+<p>If you would like to ensure that all computers are shutdown / restarted you can create multiple CRON tasks. For example, you could schedule a shutdown every day at 20:00 and again at 22:00. This way if a user aborts the 20:00 shutdown, the client will retry at 22:00.</p>
+<h4 id="smartinstallerswitches">SmartInstaller Switches</h4>
+<p>All switches with <code>--{OPTION}</code> can also be used as <code>/{OPTION}</code></p>
+<ul>
+<li><code>--server=</code> Specify the server address. Default is <code>fogserver</code></li>
+<li><code>--webroot=</code> Specify the webroot. Default is <code>/fog</code></li>
+<li><code>-h</code> or <code>-https</code> Use https for server communication</li>
+<li><code>-r</code> or <code>-rootlog</code> Put fog.log in the root of the filesystem</li>
+<li><code>-s</code> or <code>--start</code> Automatically start the service after installation. <strong>Linux only</strong></li>
+<li><code>-t</code> or <code>--tray</code> Enabled the FOG Tray and notifications</li>
+<li><code>-u</code> or <code>--uninstall</code> Uninstall the client</li>
+<li><code>--upgrade</code> Upgrade the client</li>
+<li><code>-l=</code> or <code>--log=</code> Specify where to put the SmartInstaller log</li>
+</ul>
+<!--kg-card-end: markdown-->

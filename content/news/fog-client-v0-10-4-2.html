@@ -1,0 +1,30 @@
+---
+title: "FOG Client v0.10.4 Released"
+slug: "fog-client-v0-10-4-2"
+date: "2016-05-03 14:11:01"
+lastmod: "2016-05-08 21:33:34"
+authors: ["Joe Schmitt"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da029"
+---
+<!--kg-card-begin: markdown--><p>Version 0.10.4 of the client has been released.</p>
+<h5 id="changelog">Change Log</h5>
+<p>Bug Fixes</p>
+<ul>
+<li>SmartInstaller would repin during upgrade on Windows, causing issues</li>
+</ul>
+<h5 id="whyhavetherebeensomanyupdateslately">Why have there been so many updates lately?</h5>
+<p>FOG Client v0.10.X introduced many drastic, but needed, changes. A new middleware was made (the part of the code that talks with a FOG server), Mac OS and Linux support were added, and a new installer was made.<br>
+Some of the issues that people experienced with v0.10.X were due to oversights by us that should have been caught by our internal testing:</p>
+<ul>
+<li>Removal of .NET 4.0 compatibility</li>
+<li>The cross platform installer not upgrading properly on Windows</li>
+<li>The new middleware not handling &quot;offline&quot; servers properly</li>
+</ul>
+<p>There was also an issue that failed to show up in any of our tests, and was not caused by a simple oversight</p>
+<ul>
+<li>Auto upgrading could remove the client from an entire network instantly. This was dependent on how an organization setup Windows. In rare cases, the SYSTEM account would not have the %TEMP% environmental variable, leading to a failed installation.</li>
+</ul>
+<p>We have since performed much more extensive testing on v0.10.4, even performing auto upgrades from v0.9.0 to v0.10.4, in addition to bringing in other organizations to help test the client on a variety of network configurations. All testing as shown that v0.10.4 is stable and critical systems operate as expected. There may still be minor bugs, but nothing that will cause wide-spread issues like in prior versions.</p>
+<p>For cross platform installation instructions, see <a href="https://wiki.fogproject.org/wiki/index.php?title=FOG_Client">https://wiki.fogproject.org/wiki/index.php?title=FOG_Client</a></p>
+<!--kg-card-end: markdown-->

@@ -1,0 +1,39 @@
+---
+title: "FOG 1.3.0 RC 20"
+slug: "fog-1-3-0-rc-20"
+date: "2016-11-06 16:52:25"
+lastmod: "2016-11-06 16:52:25"
+authors: ["Tom Elliott"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da049"
+---
+<!--kg-card-begin: markdown--><p>The FOG Team is proud to announce the immediate availability of the 20<sup>th</sup> release candidate for FOG 1.3.0.</p>
+<p>This release candidate addresses some performance and fixes a few issues in regard to schema population and a few bugs in regards to the linux services.</p>
+<p>Cleanup our hex2bin function so we aren't calling a pointless lambda inside of an already named function.  Pointless resource using essentially.</p>
+<p>Cleaner approach to database manager, add comments a bit better.</p>
+<p>Cleanup output of replication elements.</p>
+<p>Properly cancel multicast tasks from multicast service.  Cleanup a few issues with multicast overall.</p>
+<p>Ensure our group assoc tables (snapins and images) have the is primary property set as enums and cannot be set as null.</p>
+<p>Have the secondary alter on msIsDD iterate over the to integer immediately.</p>
+<p>Address schema update issue in particular to multicast.  The msIsDD column change had two un-escaped commands side by side accidentally.  Add back to ensure those who already installed can still operate properly on the next update and correct the issue in place to prevent this from happening further.</p>
+<p>Redirect edit if no / invalid id is sent.  Comment a bit on the image management page.  Work on refactoring the snapin page to be similar to the image page in it's layout.</p>
+<p>Fix bad calls on snapin replicator.</p>
+<p>Edit replicator services just a bit to add some more detail.</p>
+<p>More cleanly approach isAvailable and enable so we don't always have at least 1 second timeout.</p>
+<p>Use the modified/improved isAvailable that can check multiples at the same time, instead of iteratively calling nodes causing more and more delays.</p>
+<p>Ensure a new image will have a defined primary master group</p>
+<p>Cleaner handling of updating the primary group.</p>
+<p>Update the schema so fresh installs already contain the sgaMaster rather than through an alter and for updates we'll automatically assign the item's primary group masters.</p>
+<p>Use an isset checker for items so we don't accidentally throw errors where unexpected.</p>
+<p>Don't allow file_exists to throw errors.</p>
+<p>Use a more 'rolling' style to test for urls so we can gather data all at once rather than one at a time.</p>
+<p>Fix issues with slack and pushbullet plugins on adding information.</p>
+<p>Fix issue with equip loan report getting.</p>
+<p>Use better isAvailable method.</p>
+<p>Remove erroneous decoder that was thought to originally be a typo in requesting the string.</p>
+<p>More appropriate, hopefully straight forward as well, approach to testing ntfs fail/success on resize test.</p>
+<p>Change the error status checking of the ntfsresize test.</p>
+<p>Remove the case ignoring and for the biggerthanthedevicesize ensure we reset resizefs and resizeparts.</p>
+<p>Separate error checking on ntfsresize to ensure we still work as we're expected too.</p>
+<p>Move the throw into the right segment.</p>
+<!--kg-card-end: markdown-->

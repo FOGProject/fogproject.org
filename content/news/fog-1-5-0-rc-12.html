@@ -1,0 +1,43 @@
+---
+title: "FOG 1.5.0 RC 12 and FOG Client v0.11.13 Released"
+slug: "fog-1-5-0-rc-12"
+date: "2018-02-08 00:32:24"
+lastmod: "2018-02-08 00:32:24"
+authors: ["Tom Elliott"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da09b"
+---
+<!--kg-card-begin: markdown--><p>The FOG Team is proud to announce the immediate availability of the 12<sup>th</sup> release candidate for FOG 1.5.0. With this also comes a new official release of the FOG Client to v0.11.13</p>
+<h4 id="fogservergui">FOG Server/GUI</h4>
+<h5 id="bugfixes">BUG Fixes:</h5>
+<ul>
+<li>Fix Page titles.</li>
+<li>Fix issue where associated items could not be removed, though all appearances were they did indeed work.</li>
+<li>Fix filesize logic issue on kernel checking.</li>
+<li>Fix API to allow client sessions to work where appropriate.</li>
+<li>Fix issue with db backups not operating as expected.</li>
+<li>Fix variable typo, and inverted logic in mysql password input validation.</li>
+</ul>
+<h5 id="improvements">Improvements:</h5>
+<ul>
+<li>Move mcrypt functions to use openssl as php 7.2 no longer has mcrypt.</li>
+<li>Safely handle special characters in sed, php, mysql, and bash for mysql password.</li>
+<li>Removes database encryption of AD Password, and Product Key fields as the storage was not secure to begin with.</li>
+<li>Update messages.pot and all the messages.po files.</li>
+<li>Update to latest ipxe full.</li>
+</ul>
+<h4 id="fogclient">FOG Client</h4>
+<h5 id="bugfixes">BUG Fixes:</h5>
+<ul>
+<li>Patch startup and shutdown issues with Windows 1709</li>
+</ul>
+<h5 id="newfeatures">New Features:</h5>
+<ul>
+<li>Add Hungarian language</li>
+<li>Set Spanish-Spain as default Spanish language</li>
+<li>Add log warning messages instead of only error or normal</li>
+<li>Update dependencies</li>
+<li>Add help menu to SmartInstaller</li>
+<li>Add power options to debugger</li>
+</ul>
+<!--kg-card-end: markdown-->

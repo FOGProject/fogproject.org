@@ -1,0 +1,57 @@
+---
+title: "FOG 1.3.0 RC 9"
+slug: "fog-1-3-0-rc-9"
+date: "2016-09-05 01:57:30"
+lastmod: "2016-09-05 01:57:30"
+authors: ["Tom Elliott"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da03f"
+---
+<!--kg-card-begin: markdown--><p>The FOG Team is proud to announce the immediate availability of the nineth release candidate for FOG 1.3.0.</p>
+<p>This release candidate addresses issues that were raised by users from their use of the eighth release candidate.</p>
+<p>A changlog is available for this from RC-8 and is as follows:</p>
+<p>All edits since 1.3.0-RC-8.</p>
+<p>Many of these are not totally bug fixing or feature adding.  Probably not enhancement either.</p>
+<p>Cleanup PSR plugin class and plugin page.  Remove _post in preference for changing methods into camel case.</p>
+<p>Fix non-imaging tasks that require inits</p>
+<p>Add sslprivkey variable to installer so admins can predefine their own ssl certificates.</p>
+<p>Reword enforcing changes.</p>
+<p>Install gawk apparently debian implicitely.</p>
+<p>Update iPXE to latest pull</p>
+<p>Fix/add Ubuntu 16 support from installer automatically</p>
+<p>Ensure only valid menu users see menu.</p>
+<p>Fix user not able to login properly.</p>
+<p>Fix ipxe menu items not saving..</p>
+<p>Fixup schema to go from main site as user would typically go.</p>
+<p>Prepend fsockopen commands with @ so as not to erroneously cause tons of logging.</p>
+<p>Make version comparitor a bit better</p>
+<p>Fix various tasking issues on hosts.</p>
+<p>Fix all snapins creating task even when no snapins are associated.</p>
+<p>Fix snapin tasking issues.</p>
+<p>Add capabilities of hashing stored to the DB for snapins. This should speed things up and lessen impact on the server for large snapins.</p>
+<p>Fix destroy method on fog controller from missed type caller.</p>
+<p>Fix mageia mod_fastcgi to use proper package.</p>
+<p>Make the packages lines sorted by alphanumeric order an remove dups.</p>
+<p>Make jquery stuff validate by first trimming the information.</p>
+<p>Apply escaped mysqlpass just in case special chars are used.</p>
+<p>More appropriate tasking definitions as not all init taskings should require an image be defined.</p>
+<p>Allow snapin tasks to be created in groups without requiring an image being assigned to the host.</p>
+<p>Use our constant for output in case of error.</p>
+<p>Reintroduce the isAvailable bits in a nicer capacity.</p>
+<p>Improvement to bandwidth by making the php sleep instead of letting jquery do the sleeping.  This means the cpu can cool off much simpler.<br>
+Remove header connection close to try to prevent too many files opening.</p>
+<p>Cleanup the FOGSubMenu item a lot and fix double display issue from earlier change in rc-9 branch.</p>
+<p>Make adjustments to package installer for Mageia per @syschuck.</p>
+<p>Cleanup some array walk functions.</p>
+<p>Add the requisite #!ipxe for failed taskings</p>
+<p>Fix maria/mysql switches so we can more appropriately address things.</p>
+<p>Attempt to only do mysql alter user statement if the mysql version is 5.7 or higher.  Also only run this statement if the snmysqlpass is blank.</p>
+<p>Fixup snapin tasking so additional individual snapin tasks will create a snapin task that's similar to all snapins.  Allsnapins with another all snapins/or multi snapin task, will cancel the snapin taskings and recreate them.  Use faster method to generate all snapins taskings.</p>
+<p>Change require_once to require as it's much faster.</p>
+<p>Remove executable bits from the event and eventmanager classes.</p>
+<p>Ensure snapin replication tests presence and status of the file as well.</p>
+<p>Attempt a faster mechanism to WOL.<br>
+Fix a few minor issues with logging in.</p>
+<p>Bring back the use of the history table so we have more verbose logging of events and updates occurring within the system.</p>
+<p>Add validate jquery plugin and it's additional-methods.</p>
+<!--kg-card-end: markdown-->

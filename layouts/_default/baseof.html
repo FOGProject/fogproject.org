@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-76000450-2"></script>
+<!--<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6169210229614535" crossorigin="anonymous"></script>-->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-76000450-2');
+</script>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="A free open-source network computer cloning and management solution">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+    {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }} News">{{ end }}
+
+    <link rel="shortcut icon" href="{{ "images/favicon.ico" | relURL }}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="{{ "css/tomorrow-night-eighties.css" | relURL }}">    
+    <link rel="stylesheet" href="{{ "css/material.min.css" | relURL }}">
+    <link rel="stylesheet" href="{{ "css/material.fog.css" | relURL }}" /> 
+    <link rel="stylesheet" href="{{ "css/styles.css" | relURL }}">
+  </head>
+  <body class="mdl-demo mdl-color--grey-100 mdl-color-text--grey-700 mdl-base">
+    {{- $tab := .Params.tab | default (cond .IsHome "home" .Section) }}
+    <div class="mdl-layout mdl-js-layout mdl-layout--fixed-header">
+      <header class="mdl-layout__header mdl-layout__header--fixed mdl-color--accent">
+        <nav class="mdl-layout__tab-bar mdl-js-ripple-effect mdl-color--accent">
+          <a href="{{ "" | relURL }}" class="mdl-layout__tab{{ if eq $tab "home" }} is-active{{ end }}">FOG Project</a>
+          <a href="{{ "about.html" | relURL }}" class="mdl-layout__tab{{ if eq $tab "about" }} is-active{{ end }}">About Us</a>
+          <a href="{{ "donate.html" | relURL }}" class="mdl-layout__tab{{ if eq $tab "donate" }} is-active{{ end }}">Donate</a>
+          <a href="{{ "download.php/" | relURL }}" class="mdl-layout__tab{{ if eq $tab "download" }} is-active{{ end }}">Download</a>
+          <a href="{{ "support.html" | relURL }}" class="mdl-layout__tab{{ if eq $tab "support" }} is-active{{ end }}">Get Support</a>
+          <a href="{{ "sponsors.html" | relURL }}" class="mdl-layout__tab{{ if eq $tab "sponsors" }} is-active{{ end }}">Sponsors</a>
+          <a href="{{ "news/" | relURL }}" class="mdl-layout__tab{{ if eq $tab "news" }} is-active{{ end }}">News</a>
+          <a href="https://docs.fogproject.org" class="mdl-layout__tab">Documentation</a>
+        </nav>
+      </header>
+
+      <main class="mdl-layout__content">
+        {{ block "main" . }}{{ end }}
+
+          <div class="mdl-layout-spacer"></div>
+        <footer class="mdl-mega-footer">
+          <div class="mdl-mega-footer--middle-section">
+            <div class="mdl-mega-footer--drop-down-section">
+              <input class="mdl-mega-footer--heading-checkbox" type="checkbox" checked>
+              <h1 class="mdl-mega-footer--heading">Features</h1>
+              <ul class="mdl-mega-footer--link-list">
+                <li><a href="https://wiki.fogproject.org/wiki/index.php?title=Client_Setup#Hardware-Independent_Images">Hardware Independent Images</a></li>                
+                <li><a href="https://wiki.fogproject.org/wiki/index.php?title=FOG_Client">Remote Computer Management</a></li>
+                <li><a href="https://wiki.fogproject.org/wiki/index.php?title=Location_Plugin">Multi-site Installations</a></li>
+              </ul>
+            </div>
+            <div class="mdl-mega-footer--drop-down-section">
+              <input class="mdl-mega-footer--heading-checkbox" type="checkbox" checked>
+              <h1 class="mdl-mega-footer--heading">Best Practices</h1>
+              <ul class="mdl-mega-footer--link-list">
+                <li><a href="https://wiki.fogproject.org/wiki/index.php?title=Client_Setup#Absolute_Basics">Making Images</a></li>
+                <li><a href="https://wiki.fogproject.org/wiki/index.php?title=Managing_FOG#Storage_Management">Scaling</a></li>
+                <li><a href="https://wiki.fogproject.org/wiki/index.php?title=FOG_security">Security</a></li>
+              </ul>
+            </div>
+            <div class="mdl-mega-footer--drop-down-section">
+              <input class="mdl-mega-footer--heading-checkbox" type="checkbox" checked>
+              <h1 class="mdl-mega-footer--heading">Resources</h1>
+              <ul class="mdl-mega-footer--link-list">
+                <li><a href="https://docs.fogproject.org">Documentation</a></li>
+                <li><a href="https://forums.fogproject.org">Forums</a></li>
+                <li><a href="{{ "news/" | relURL }}">News</a></li>
+                <li><a href="https://discord.gg/gZ7DC2ThxF">Discord</a></li>
+              </ul>
+            </div>
+            <div class="mdl-mega-footer--drop-down-section">
+              <input class="mdl-mega-footer--heading-checkbox" type="checkbox" checked>
+              <h1 class="mdl-mega-footer--heading">For Developers</h1>
+              <ul class="mdl-mega-footer--link-list">
+                <li><a href="https://github.com/FOGProject/">GitHub</a></li>
+                <!--// <li><a href="https://waffle.io/FOGProject/fog-too">Roadmap</a></li> //-->
+              </ul>
+            </div>
+          </div>
+          <div class="mdl-mega-footer--bottom-section">
+            <ul class="mdl-mega-footer--link-list">
+              <li><a href="mailto:contact@fogproject.org">contact@fogproject.org</a></li>
+              <li>Copyright © FOG Project 2012-{{ now.Year }}</li>
+            </ul>
+          </div>
+        </footer>
+      </main>
+    </div>
+    <script src="{{ "js/highlight.pack.js" | relURL }}"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+    <script src="{{ "js/material.min.js" | relURL }}"></script>
+  </body>
+</html>

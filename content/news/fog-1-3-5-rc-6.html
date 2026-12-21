@@ -1,0 +1,29 @@
+---
+title: "FOG 1.3.5 RC 6"
+slug: "fog-1-3-5-rc-6"
+date: "2017-02-14 17:49:16"
+lastmod: "2017-02-14 17:49:16"
+authors: ["Tom Elliott"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da06f"
+---
+<!--kg-card-begin: markdown--><p>The FOG Team is proud to announce the immediate availability of the 6<sup>th</sup> release candidate for FOG 1.3.5.</p>
+<p>This releases further fixes bugs from the fifth release and adds a couple minor but relatively useful features.</p>
+<h3 id="bugfixes">Bug Fixes</h3>
+<ul>
+<li>Fix older new client reports that still used servicemodule-active calls.</li>
+<li>Fix group deploy tasking displaying array instead of real message.</li>
+<li>Fix fresh install EFI Exit type to default to use rEFInd.</li>
+<li>Fix MBR capture to actually pull the proper data instead of 63 * 512 as it was doing.</li>
+</ul>
+<h3 id="improvements">Improvements</h3>
+<ul>
+<li>Implicitly call an array within ping hosts.</li>
+<li>More definitive checking for sanitation of items passed.</li>
+</ul>
+<h3 id="featuresadded">Features added.</h3>
+<ul>
+<li>Images can now be Uncompressed totally no longer requiring pigz/gzip. This should enable Clonezilla images to be able to be used by default with fog. As a side effect fog images captured in those mode should also be able to be used in clonezilla.</li>
+<li>Image Size on server is now handled by a linux service much like snapin hash currently is. This means the Size on server element no longer uses a bunch of FTP calls to get their information speeding the return of information.</li>
+</ul>
+<!--kg-card-end: markdown-->

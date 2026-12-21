@@ -1,0 +1,54 @@
+---
+title: "FOG Client v0.11.3 Released"
+slug: "fog-client-v0-11-3-released-2"
+date: "2016-07-11 01:22:57"
+lastmod: "2016-07-11 21:05:25"
+authors: ["Joe Schmitt"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da030"
+---
+<!--kg-card-begin: markdown--><p>Version 0.11.3 of the client has been released.</p>
+<h4 id="changelog">Change Log</h4>
+<h6 id="bugfixes">Bug Fixes</h6>
+<ul>
+<li>User Service would not restart on update</li>
+<li>PowerManagement would not allow multiple restart tasks</li>
+<li>It was possible for the service to crash on startup due to JIT compilation issues</li>
+<li>Shutdown prompt would take 2 minutes to load the first time it was used on OS X</li>
+<li>Server version would not display correctly in fog.log</li>
+<li>SmartInstaller CLI configuration was misaligned.</li>
+<li>On uninstallation the client would leave leftover files</li>
+</ul>
+<h6 id="newfeatures">New Features</h6>
+<ul>
+<li>SnapinPacks</li>
+<li>OS X renaming / domain binding no longer requires a restart</li>
+<li>OS X and Linux .NET dependency has lowered from 4.5 to 4.0</li>
+</ul>
+<h4 id="snapinpacks">SnapinPacks</h4>
+<p>One of the main features that the Snapin system was lacking was the ability to include multiple files for a single snapin. SnapinPacks address this feature.</p>
+<h5 id="howtomakeasnapinpack">How to make a SnapinPack</h5>
+<p>Start by making a folder somewhere on your computer. Place any files your snapinpack will need. This can include things like an MSI/MST, scripts, configuration files, license files, and so on. Anything that you need should be placed in this folder. In this example we are just going to have a <code>script.bat</code> file.</p>
+<p>Now we need to create the configuration file that will tell the client how to run our SnapinPack. Visit your <code>FOG server -&gt; Snapin Management -&gt; SnapinPack Config</code><br>
+<img src="/content/images/2016/07/SnapinConfigMaker.PNG" alt=""></p>
+<p>and build a <code>config.json</code> file. Place this <code>config.json</code> file into your folder you are using for the SnapinPack.</p>
+<p>Your <code>config.json</code> will have 4 fields: <code>Name</code>, <code>Version</code>, <code>File</code>, and <code>Args</code>.</p>
+<p>The <code>Name</code> and <code>Version</code> are for your own use. They will be printed in <code>fog.log</code> when the SnapinPack is run. You can use these fields to ensure the right version of the SnapinPack is on your FOG Server if you make multiple versions.</p>
+<p>The <code>File</code> and <code>Args</code> are used by the client to run your SnapinPack. <code>File</code> should point to an executable that can be run by your Operating System. <code>Args</code> provides any command line arguments for <code>File</code>.  In either <code>File</code> or <code>Args</code> you can reference <code>[FOG_SNAPIN_PATH]</code> and it will be replaced with the SnapinPack's path when the client runs it.</p>
+<p>In our example, quotes are used around the script's path because <code>[FOG_SNAPIN_PATH]</code> may contain a space, such as <code>C:\Program Files\...</code></p>
+<p>config.json</p>
+<pre><code>{
+&quot;Name&quot;: &quot;TestPack&quot;,
+&quot;Version&quot;: &quot;v1.0&quot;,
+&quot;File&quot;: &quot;cmd.exe&quot;,
+&quot;Args&quot;: &quot;/c \&quot;[FOG_SNAPIN_PATH]\\script.bat\&quot;&quot;
+}
+</code></pre>
+<p>Next, zip your folder. As shown in the below screenshot, in the root of the zip is <code>config.json</code>. This is very important.<br>
+<img src="/content/images/2016/07/SnapinPack-Archive.PNG" alt=""></p>
+<h5 id="howtoconfigureasnapinpackonyourserver">How to configure a SnapinPack on your Server</h5>
+<p>SnapinPacks work with the existing snapin system. Simply create a new Snapin, upload your zip file, and leave the <code>Snapin Run With</code>, <code>Snapin Run With Argument</code>, and <code>Snapin Arguments</code> fields blank. The Reboot or Shutdown after install, timeout, and arguments hidden features will operate normally with your SnapinPack.</p>
+<p><img src="/content/images/2016/07/SnapinPack.PNG" alt=""></p>
+<h5 id="futureimprovementswork">Future Improvements / Work</h5>
+<p>We will also be working on updating the Wiki with all relevant details and SnapinPack examples.</p>
+<!--kg-card-end: markdown-->

@@ -1,0 +1,22 @@
+{{ define "main" }}
+        <div class="mdl-layout__tab-panel is-active" id="news">
+          <section class="section--center mdl-grid mdl-grid--no-spacing">
+            <div class="mdl-cell mdl-cell--12-col">
+              <h4>News</h4>
+              <p><a href="{{ with .OutputFormats.Get "rss" }}{{ .RelPermalink }}{{ end }}">RSS feed</a></p>
+              {{- $pager := .Paginate (where .Pages "Params.page_only" "!=" true) }}
+              {{- range $pager.Pages }}
+              <article class="news-item">
+                <h5><a href="{{ .RelPermalink }}">{{ .Title }}</a></h5>
+                <small>{{ .Date.Format "January 2, 2006" }}{{ with .Params.authors }} · {{ delimit . ", " }}{{ end }}</small>
+                <p>{{ .Summary | plainify | truncate 300 }}</p>
+              </article>
+              {{- end }}
+              <p>
+                {{ with $pager.Prev }}<a href="{{ .URL }}">&larr; Newer</a>{{ end }}
+                {{ with $pager.Next }}<a href="{{ .URL }}" style="float:right">Older &rarr;</a>{{ end }}
+              </p>
+            </div>
+          </section>
+        </div>
+{{ end }}

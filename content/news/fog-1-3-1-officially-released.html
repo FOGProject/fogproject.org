@@ -1,0 +1,55 @@
+---
+title: "FOG 1.3.1 Officially Released"
+slug: "fog-1-3-1-officially-released"
+date: "2017-01-16 01:26:47"
+lastmod: "2017-01-16 01:26:47"
+authors: ["Tom Elliott"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da064"
+---
+<!--kg-card-begin: markdown--><p>The FOG Team is proud to announce the immediate availability of FOG 1.3.1. With this release also comes FOG Client v0.11.8.</p>
+<p>This release is available for download at:<br>
+<a href="https://github.com/FOGProject/fogproject/releases/download/1.3.1/fog_1.3.1.tar.gz">Download from GitHub</a><br/><br>
+<a href="https://sourceforge.net/projects/freeghost/files/latest/download">Download from Sourceforge</a></p>
+<p>For installation instructions please see <a href="https://wiki.fogproject.org/wiki/index.php?title=Installation#Installation_manuals">https://wiki.fogproject.org/wiki/index.php?title=Installation#Installation_manuals</a> and select your relevant server OS.</p>
+<p>For any issues you may encounter, please report the issue on the forums <a href="https://forums.fogproject.org/">https://forums.fogproject.org/</a>.</p>
+<h2 id="thanks">Thanks</h2>
+<h5 id="community">Community</h5>
+<p>As always, we must thank our community for the assistance and reports of issues.</p>
+<h5 id="moderatorstesters">Moderators/Testers</h5>
+<p>Last release we forgot to mention our moderators and testers. Moderators are instrumental in our progress as they help us manage the forums and data coming in. Our moderators often tend to be testers as well. Our dedicated testers who are constantly updating even when things may seem overbearing to do over and over again are extremely appreciated. While the community is instrumental to getting us data in regards of data typically between releases, our testers (and in many cases our moderators) are giving us information on what they're seeing in the bleeding edge.</p>
+<hr>
+<h2 id="bugfixes">Bug Fixes</h2>
+<h5 id="fogclient">FOG Client</h5>
+<ul>
+<li>Fixes issue with domain removal not working but hostname changing causing system to believe it is still on the domain.</li>
+</ul>
+<h5 id="installer">Installer</h5>
+<ul>
+<li>Fixes issues with input.sh script not finding proper routes.</li>
+</ul>
+<h5 id="gui">GUI</h5>
+<ul>
+<li>Fixes issue on auto adjusting plugin path.</li>
+<li>Fixes issues found with the location plugin.</li>
+<li>Fixes issues found with the capone plugin.</li>
+<li>Fixes issue where schema updater would not display errors or show as failed.</li>
+<li>Fixes issues within the schema builder found only after getting the errors to show back up.</li>
+<li>Fixes username logins to allow some special characters as it once had done.</li>
+</ul>
+<h2 id="changes">Changes</h2>
+<h5 id="gui">GUI</h5>
+<ul>
+<li>Dashboard page has been re-coded to be much more memory efficient.</li>
+<li>Pages that should've used static object calls now do so in an attempt to lessen memory impact and improve performance.</li>
+<li>jQuery elements are switched from using setInterval to setTimeout and the timeout is automatically adjusted to the heartbeat users typically would expect to see.</li>
+</ul>
+<h5 id="imaging">Imaging</h5>
+<ul>
+<li>Adds a new feature we are calling postinitscripts. This allows users to create scripts similar in fashion to postdownloadscripts but is called after the inits are loaded and before the fog starts its tasking.</li>
+</ul>
+<h5 id="plugins">Plugins</h5>
+<ul>
+<li>The capone plugin was adjusted to be more compartmentalized allowing the capone plugin to be more in control of itself as any plugin should be.</li>
+</ul>
+<!--kg-card-end: markdown-->

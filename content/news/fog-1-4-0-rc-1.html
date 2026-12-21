@@ -1,0 +1,36 @@
+---
+title: "FOG 1.4.0 RC 1"
+slug: "fog-1-4-0-rc-1"
+date: "2017-03-24 17:17:56"
+lastmod: "2017-03-24 17:17:56"
+authors: ["Tom Elliott"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da07b"
+---
+<!--kg-card-begin: markdown--><p>The FOG Team is proud to announce the immediate availability of the 1<sup>st</sup> release candidate for FOG 1.4.0.</p>
+<h5 id="bugfixes">BUG Fixes</h5>
+<ul>
+<li>Fix WOL not working on the WOL tasking.</li>
+<li>Fix missed type setting.</li>
+<li>Fix Fedora OS rpc bind issues (Not a FOG BUG but should allow installations properly now.)</li>
+<li>Fix snapin task issues that would cancel whole tasking even if there were other tasks left to complete.</li>
+<li>Fix storage group edits modifying storage nodes instead of the groups.</li>
+<li>Fix maxClients to allow arbitrary numbers.</li>
+<li>Fix/Test Sector alignments to use 512 instead of disk sector passed as it can cause issues in particular with windows systems.</li>
+<li>Fix/Improve? Group snapins can be stacked once again.</li>
+</ul>
+<h5 id="featuresadded">Features Added</h5>
+<ul>
+<li>Access control plugin written by Fernando Gietz</li>
+<li>Add user class friendly display names</li>
+<li>Add storage information and image name to note on Partclone screen.</li>
+</ul>
+<h5 id="improvements">Improvements</h5>
+<ul>
+<li>Allow Hook and Event register method to chain rather than force new lines.</li>
+<li>Convert all callers to register multiple times to use the self chaining now.</li>
+<li>Update iPXE to latest pull from 24-MAR-2017.</li>
+<li>Remove WOL delayed startup elements.</li>
+<li>Speed up the deployment processing due to changes in how PHP is operating.</li>
+</ul>
+<!--kg-card-end: markdown-->

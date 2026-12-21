@@ -1,0 +1,38 @@
+---
+title: "FOG 1.5.5 Officially Released"
+slug: "fog-1-5-5-officially-released"
+date: "2018-11-16 15:56:12"
+lastmod: "2018-11-23 12:33:36"
+authors: ["Tom Elliott"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da0a2"
+---
+<!--kg-card-begin: markdown--><p>The FOG Team is proud to announce the immediate availability FOG 1.5.5.</p>
+<p>This release is available for download at:<br>
+<a href="https://github.com/FOGProject/fogproject/archive/1.5.5.tar.gz">Download from GitHub</a></p>
+<h2 id="kernelsinitmodificationsupdates">Kernels/init Modifications/Updates:</h2>
+<ul>
+<li>Update kernel and buildroot version to fix long delay when erasing partition tables</li>
+<li>Improve partition label check</li>
+<li>Add several firmware blobs for NICs and RAID controllers</li>
+<li>Add mdmon binary for better RAID support</li>
+<li>Add X2APIC to x64 kernel to fix OOPS on Atom CPU</li>
+</ul>
+<h2 id="fogserverphpweb">FOG Server (PHP/Web)</h2>
+<ul>
+<li>Improve php-fpm config to allow for using more resources</li>
+<li>Refactor multicast manager and add dynamic address setting</li>
+<li>Revert refind.efi to 0.11.0 and improve config</li>
+<li>Improve install for Ubuntu 18.04 (PHP 7.2, no external repo)</li>
+<li>Remove php-mycrpt dependency</li>
+<li>Fix Deploy No Snapin task</li>
+<li>Fix Apache config to let the API work on Ubuntu as well</li>
+<li>Allow for more parallel replication FTP sessions</li>
+<li>Re-work and improve replication to storage nodes</li>
+</ul>
+<h2 id="importantnotice">IMPORTANT NOTICE:</h2>
+<p>Nodes being on different versions (1.5.4 vs. 1.5.5) will replicate images over and over again as some of the hashing code needed to be changed. Therefore we advise you to update all nodes in one go! Please make sure you stop replication on the master first <code>systemctl stop FOGImageReplicator; systemctl stop FOGSnapinReplicator</code>, then update the storage node(s) and then update master node as a last step.</p>
+<p>Comparison of 1.5.4 to 1.5.5:<br>
+<a href="https://github.com/FOGProject/fogproject/compare/1.5.4...1.5.5">https://github.com/FOGProject/fogproject/compare/1.5.4...1.5.5</a></p>
+<p>Changes to the FOG Operating System (FOS) can be seen on the commit history on <a href="https://github.com/FOGProject/fos">https://github.com/FOGProject/fos</a>.</p>
+<!--kg-card-end: markdown-->

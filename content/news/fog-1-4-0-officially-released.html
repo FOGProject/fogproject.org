@@ -1,0 +1,168 @@
+---
+title: "FOG 1.4.0 and FOG Client v0.11.12 Officially Released"
+slug: "fog-1-4-0-officially-released"
+date: "2017-05-14 18:28:03"
+lastmod: "2017-05-15 11:33:43"
+authors: ["Tom Elliott"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da08a"
+---
+<!--kg-card-begin: markdown--><p>The FOG Team is proud to announce the immediate availability of FOG 1.4.0. With this release the FOG Client is now updated to 0.11.12. This release adds a few new features and fixes numerous bugs found within 1.3.5's release.</p>
+<p>This release is available for download at:<br>
+<a href="https://github.com/FOGProject/fogproject/releases/download/1.4.0/fog_1.4.0.tar.gz">Download from GitHub</a><br/><br>
+<a href="https://sourceforge.net/projects/freeghost/files/latest/download">Download from Sourceforge</a></p>
+<p>For installation instructions please see <a href="https://wiki.fogproject.org/wiki/index.php?title=Installation#Installation_manuals">https://wiki.fogproject.org/wiki/index.php?title=Installation#Installation_manuals</a> and select your relevant server OS.</p>
+<p>For any issues you may encounter, please report the issue on the forums <a href="https://forums.fogproject.org/">https://forums.fogproject.org/</a>.</p>
+<p><a href="/news/simplified-api-documentation/">Basic API Documentation</a></p>
+<hr>
+<h3 id="fogclient">FOG Client</h3>
+<h5 id="bugfixes">Bug Fixes</h5>
+<ul>
+<li>User tracker on Linux can now record usernames longer than 8 characters</li>
+<li>When renaming a previously domain bound Windows computer, the old object will no longer be left in active directory</li>
+<li>Skip re-downloading the banner image when the client already has it</li>
+<li>Accomodate for potential processes blocking the shutdown request on Windows</li>
+</ul>
+<h5 id="newfeatures">New Features</h5>
+<ul>
+<li>New languages: es-ES, eu, no</li>
+<li>Renaming a Windows computer and then joining a domain is now 2 times faster</li>
+<li>Renaming a Windows computer inside a domain is now 3 times faster</li>
+<li>Speed optimizations to PrinterManager</li>
+<li>Decrease number of disk writes for logging</li>
+<li>Always hide snapin information in the logs</li>
+</ul>
+<hr>
+<h3 id="fog">FOG</h3>
+<h5 id="bugfixes">Bug Fixes</h5>
+<ul>
+<li>Fix WOL not working on the WOL tasking.</li>
+<li>Fix missed type setting.</li>
+<li>Fix Fedora OS rpc bind issues (Not a FOG BUG but should allow installations properly now.)</li>
+<li>Fix snapin task issues that would cancel whole tasking even if there were other tasks left to complete.</li>
+<li>Fix storage group edits modifying storage nodes instead of the groups.</li>
+<li>Fix maxClients to allow arbitrary numbers.</li>
+<li>Fix/Test Sector alignments to use 512 instead of disk sector passed as it can cause issues in particular with windows systems.</li>
+<li>Fix/Improve? Group snapins can be stacked once again.</li>
+<li>Fixes pending host not being able to be quick imaged.</li>
+<li>Fix aligning issues on login page.</li>
+<li>Fix restore extended partitions should never have used minimum file.</li>
+<li>Fix ldap logging issues.</li>
+<li>Fix a few random found typos. No function lost, just cleaner.</li>
+<li>Fix Network issues in inits that only looped one interface it seemed.</li>
+<li>Fix resizing issue on XP.</li>
+<li>Fix sector alignment on shrinking as it's not necessary.</li>
+<li>Fix replication not being able to send file paths appropriately.</li>
+<li>Fix installlang variable not being stored/set correctly.</li>
+<li>Fix uploads to check if partitions exist to capture.</li>
+<li>Fix plugin installation problem.</li>
+<li>Fix display of snapin tasking on main active page when it is tasked.</li>
+<li>Fix task creation to not just set the snapin type to all snapins. Use improved logic to test if the deploySnapin is already tasked or not.</li>
+<li>Fix directory index not being passed in to direct web traffic appropriately.</li>
+<li>Fix new line in vhost file creation.</li>
+<li>Fix client double failsafe as could lead to inability to authenticate.</li>
+<li>Fix php-fpm chmod information to more accurately find and set permissions.</li>
+<li>Fix Snapin log displaying Imaging log.</li>
+<li>Fix error thrown for httpbuildquery from fogpage formAction builder.</li>
+<li>Fix EBRFileName function from throwing error as we have more direct checks.</li>
+<li>Fix Pending MAC link on dashboard page to route to the proper report.</li>
+<li>Fix Security token setting that was reverted in RC 6 so key is still updated and more accurate timing allowed for token updates.</li>
+<li>Fix issue with api system potentially authenticating without user/password.</li>
+<li>Reintroduce lost things from RC-7 to RC-8 that went unknown for a bit.</li>
+<li>Fix directory setting for api with Apache redirect stuff.</li>
+<li>Fix/add tertiary method to detect DNS thanks @wayneworkman</li>
+<li>Fix domain resolving to allow Localhost/localdomain checking as well.</li>
+<li>Fix/improve upon virtual host information.</li>
+<li>Fix typo found in group management page as provided by lucab85</li>
+<li>Fix Updater script.</li>
+<li>Fix example plugin uninstall issue.</li>
+<li>Fix installation issues in some circumstances.</li>
+<li>Fix potential issues with downloading kernels.</li>
+<li>Fix AccessControlLocationAssociation manager which doesn't exist.</li>
+<li>Fix group search dn to allow DC parsing if no group search dn is entered.</li>
+</ul>
+<h5 id="featuresadded">Features Added</h5>
+<ul>
+<li>Access control plugin written by Fernando Gietz</li>
+<li>Site plugin thanks to Fernando Gietz</li>
+<li>Add user class friendly display names</li>
+<li>Add storage information and image name to note on Partclone screen.</li>
+<li>Add Fernando Gietz's AccessControl Plugin.</li>
+<li>Add hot key support for iPXE Menu generation on a per menu layout.</li>
+<li>Add back replication of data to allow ssl files to be replicated.</li>
+<li>Add back replication of data to allow post init/download scripts to replicate.</li>
+<li>Add ability to choose between Image List or only associated image on &quot;Deploy Image&quot; menu item.</li>
+<li>Add rudimentary API system (Needs documentation heavily.)</li>
+<li>Display a more helpful flag on scheduled snapins to more directly state what a task is doing.</li>
+<li>Enable reports to be implemented by plugins similar to hooks and events being able to be incorporated.</li>
+<li>Add api route to create items.</li>
+<li>Update create route to allow create or new</li>
+<li>Update remove route to allow remove or delete.</li>
+<li>Wrap the routes in square brackets to ensure routes are more properly found.</li>
+<li>Log source address failing to login for slack and pushbullet login failure events.</li>
+<li>Ability to bypass overwriting fog vhost file.</li>
+<li>Support installation on Linux Mint natively.</li>
+<li>Support installation on Raspbian OS natively.</li>
+<li>Ability for admins to enable/disable Reauthentication on Delete/Export items.</li>
+</ul>
+<h5 id="improvements">Improvements</h5>
+<ul>
+<li>Allow Hook and Event register method to chain rather than force new lines.</li>
+<li>Convert all callers to register multiple times to use the self chaining now.</li>
+<li>Update iPXE to latest pull from 24-MAR-2017.</li>
+<li>Remove WOL delayed startup elements.</li>
+<li>Speed up the deployment processing due to changes in how PHP is operating.</li>
+<li>Limit session setters receivers.</li>
+<li>Use a more Singleton approach within abstract base class.</li>
+<li>Allow hook/event management to chain the register method.</li>
+<li>Change FOG banner in inits and linux services to be common and what I find neater.</li>
+<li>Move things that should've been in fogbase from fogcore to the correct place.</li>
+<li>Update ipxe to latest pull as of 2-APR-2017</li>
+<li>More fail safes added to storage node obtaining code.</li>
+<li>Move reports back to individualized items and falling under the lib folder.</li>
+<li>Add a secondary failsafe to security token checking.</li>
+<li>Replace many preg_replace/preg_match calls to less compilation issues during rendering.</li>
+<li>Update to tell FOG to use the 0.11.12 version of the FOG Client.</li>
+<li>Update iPXE binaries to 17-APR-2017 morning pull.</li>
+<li>Follow OWASP recommendations for User authentication checking so as to not give away where a problem might be occurring allowing an attacker to know what portion was failed.</li>
+<li>Update init's to Buildroot stable 2017.02.01 instead of the RC version as was used earlier.</li>
+<li>Generalize UUID information more accurately instead of relying on matching disk names.</li>
+<li>Remove darkcoin donation feature as elements were not working anyway.</li>
+<li>Italian Language updated thanks to @lucab85</li>
+<li>Use createSecToken in a cryptographically random generator rather than what was used earlier.</li>
+<li>Remove the e argument from sgdisk calls to see if its causing a potential issue.</li>
+<li>API System no longer allowed to modify/edit user information as a kind of safety to the whole of the system.</li>
+<li>Ensure better checking when editing/updating elements by making sure to break out of the checks.</li>
+<li>API Cancel method can receive a body to more intricately cancel.</li>
+<li>API Can now look up active/current tasks directly.</li>
+<li>API Active method can receive a body to more intricately filter returned items.</li>
+<li>API List items can receive a body to more intricately filter returned items.</li>
+<li>Update ipxe files to pull from 2-May-2017</li>
+<li>Set predefined number of cores less one where possible for zstd.</li>
+<li>Update ipxe to latest pull as of 05-MAY-2017</li>
+<li>Allow <code>.</code> and <code>-</code> in image paths.</li>
+<li>Self contain hooks and events to cleanup autoload function.</li>
+<li>Write to logs for find statements instead of to stdout.</li>
+<li>Cleaner IPXE embedded script for flow following.</li>
+<li>More directly address plugin class manager potentially causing issues if the name is not defined.</li>
+<li>Update ipxe to latest pull 11-MAY-2017<br>
+Update site plugin to operate a bit more properly.</li>
+<li>Add location, ldap, and wolbroadcast the ability to export/import items from csv.</li>
+<li>Add API element to site plugin.</li>
+<li>Add API elements to all plugins as needed.
+<ol>
+<li>Location</li>
+<li>LDAP</li>
+<li>WOL Broadcast</li>
+<li>Accesscontrol</li>
+<li>Fileintegrity</li>
+<li>Site</li>
+<li>Windows Key</li>
+</ol>
+</li>
+<li>FOGImageSize service should continue if file not found.</li>
+<li>Update kernels to 4.11</li>
+</ul>
+<hr>
+<p><a href="/news/simplified-api-documentation/">Basic API Documentation</a></p>
+<!--kg-card-end: markdown-->

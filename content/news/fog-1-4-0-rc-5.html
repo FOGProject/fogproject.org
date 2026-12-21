@@ -1,0 +1,30 @@
+---
+title: "FOG 1.4.0 RC 5"
+slug: "fog-1-4-0-rc-5"
+date: "2017-04-15 19:59:15"
+lastmod: "2017-04-15 20:04:12"
+authors: ["Tom Elliott"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da080"
+---
+<!--kg-card-begin: markdown--><p>The FOG Team is proud to announce the immediate availability of the 5<sup>th</sup> release candidate for FOG 1.4.0.</p>
+<h5 id="bugfixes">Bug Fixes:</h5>
+<ul>
+<li>Fix display of snapin tasking on main active page when it is tasked.</li>
+<li>Fix task creation to not just set the snapin type to all snapins. Use improved logic to test if the deploySnapin is already tasked or not.</li>
+<li>Fix directory index not being passed in to direct web traffic appropriately.</li>
+<li>Fix new line in vhost file creation.</li>
+</ul>
+<h5 id="featuresadded">Features Added:</h5>
+<ul>
+<li>Display a more helpful flag on scheduled snapins to more directly state what a task is doing.</li>
+<li>Enable reports to be implemented by plugins similar to hooks and events being able to be incorporated.</li>
+</ul>
+<h5 id="changeimprovements">Change/Improvements:</h5>
+<ul>
+<li>Move reports back to individualized items and falling under the lib folder.</li>
+<li>Add a secondary failsafe to security token checking.</li>
+<li>Replace many preg<code>_</code>replace/preg<code>_</code>match calls to less compilation issues during rendering.</li>
+<li>Update to tell FOG to use the 0.11.12 version of the FOG Client.</li>
+</ul>
+<!--kg-card-end: markdown-->

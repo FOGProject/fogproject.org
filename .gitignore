@@ -1,0 +1,5 @@
+/public/
+/resources/
+.hugo_build.lock
+# A Ghost export holds password hashes and API keys. Never commit one.
+*.ghost.*.json

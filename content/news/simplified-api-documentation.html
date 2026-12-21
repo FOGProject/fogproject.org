@@ -1,0 +1,226 @@
+---
+title: "Simplified API Documentation"
+slug: "simplified-api-documentation"
+date: "2017-05-15 11:19:40"
+lastmod: "2020-01-23 21:36:53"
+authors: ["Tom Elliott"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da08b"
+---
+<!--kg-card-begin: markdown--><h5 id="quickanddirtyapidocumentationneedsmoreheavydocumentationbutthiswillgivebasicroutes">Quick and dirty API Documentation, needs more heavy documentation but this will give basic routes.</h5>
+<p>Right now there isn't much in terms of documentation.  We are working toward getting there.</p>
+<p>Understand the API system is very new, but as much as I could &quot;simply&quot; implemented.</p>
+<p>What I mean with this:</p>
+<ol>
+<li>Data body or return is done with JSON.</li>
+<li>All objects in the core have some ability to managed with the API system with the only exception, so far, being Users.</li>
+</ol>
+<p>There are a few important bits in regards to interacting and using the API System.</p>
+<ol>
+<li>API Can be globally enabled/disabled.</li>
+<li>API Can be user enabled/disabled. -- (You can define which users you want to have access to the api system.)</li>
+</ol>
+<hr>
+<h5 id="tokens">Tokens:</h5>
+<ol>
+<li>API Global token is a header required with the name <code>fog-api-token</code></li>
+<li>API User token is a header that can be used (Highly recommended) being passed as a header in the form <code>fog-user-token</code></li>
+<li>You can not manually create the tokens via the presented text fields. This is what the purpose of the &quot;Reset Token&quot; Buttons are. There's a Reset Token for the global API as well as one for each user.</li>
+<li>Tokens are cryptographically generated so no two tokens will be known regardless of how many FOG Server's you decide to install. There is no &quot;default&quot; token essentially. This holds true for both User and Main API Tokens.</li>
+</ol>
+<hr>
+<h5 id="authentication">Authentication:</h5>
+<p>You can use HTTP Basic Authorization (with <code>curl -u &lt;user&gt;:&lt;password&gt;</code> or header with name <code>Authorization: Basic &lt;base64encoded username:password&gt;</code><br>
+Although I have allowed the ability for this type of authentication, and it will work, I would still recommend using <em>user</em> token system as it cannot be received and decoded to a valid username/password pair to manage your fog server.</p>
+<hr>
+<h3 id="routesandmethods">Routes and Methods:</h3>
+<hr>
+<h5 id="get">GET</h5>
+<ol>
+<li><code>/fog/system/info</code> Returns 200 if accessible</li>
+<li><code>/fog/system/status</code> Alias for #1</li>
+<li><code>/fog/&lt;objectactivetasktype&gt;/current</code> Returns listing of &quot;active&quot; items. Active referring task types, (Snapin Task, Snapin Job, Task, Scheduled, Multicast)</li>
+<li><code>/fog/&lt;objectactivetasktype&gt;/active</code> Alias for #3</li>
+<li><code>/fog/&lt;object&gt;/search/&lt;whatareyousearchingfor&gt;</code> Idea is similar to the Search Page from GUI.</li>
+<li><code>/fog/&lt;object&gt;</code> Same idea as &quot;List all&quot;</li>
+<li><code>/fog/&lt;object&gt;/list</code> Alias to #6 (1.4.1)</li>
+<li><code>/fog/&lt;object&gt;/all</code> Alias to #6 (1.4.1)</li>
+<li><code>/fog/&lt;object&gt;/&lt;IDOFOBJECT&gt;</code> Same as if clicking edit on an item (only just to get its information).</li>
+<li><code>/fog/search/&lt;stringtosearch&gt;</code> Will return all matching results of all items, hosts, images, etc... (Essentially a universal search.) (1.5.0)</li>
+<li><code>/fog/unisearch/&lt;stringtosearch&gt;</code> Alias for #10 (1.5.0)</li>
+</ol>
+<h5 id="putrequiresajsonbody">PUT (Requires a json body)</h5>
+<ol>
+<li><code>/fog/&lt;object&gt;/&lt;IDOFOBJECT&gt;/edit</code> Update the object.</li>
+<li><code>/fog/&lt;object&gt;/&lt;IDOFOBJECT&gt;/update</code> Alias for #1</li>
+<li><code>/fog/&lt;object&gt;/&lt;IDOFOBJECT&gt;</code> Alias for #1</li>
+</ol>
+<hr>
+<h5 id="postrequiresajsonbody">POST (Requires a json body)</h5>
+<ol>
+<li><code>/fog/&lt;objecttasktype&gt;/&lt;IDOFOBJECT&gt;/task</code> Task object.</li>
+<li><code>/fog/&lt;object&gt;/create</code> Create new object.</li>
+<li><code>/fog/&lt;object&gt;/new</code> Alias of #2.</li>
+<li><code>/fog/&lt;object&gt;</code> Alias of #2. (1.4.1)</li>
+</ol>
+<hr>
+<h5 id="delete">DELETE</h5>
+<ol>
+<li><code>/fog/&lt;objectactivetasktype&gt;/cancel</code> Cancel specific items (requires json body)</li>
+<li><code>/fog/&lt;objecttasktype&gt;/&lt;IDOFOBJECT&gt;/cancel</code> Cancel specific task for object.</li>
+<li><code>/fog/&lt;object&gt;/&lt;IDOFOBJECT&gt;/delete</code> Delete/Remove object.</li>
+<li><code>/fog/&lt;object&gt;/&lt;IDOFOBJECT&gt;/remove</code> Alias of #3</li>
+<li><code>/fog/&lt;object&gt;/&lt;IDOFOBJECT&gt;</code> Alias of #3 (1.4.1)</li>
+</ol>
+<hr>
+<h5 id="head">HEAD</h5>
+<ol>
+<li><code>/fog/system/info</code> Returns 200 if accessible</li>
+<li><code>/fog/system/status</code> Alias for #1</li>
+</ol>
+<p>I realize this is not a full on &quot;here's everything&quot; but it's something that should be able to help get you along the path.</p>
+<hr>
+<h5 id="coreobjects">Core objects</h5>
+<ol>
+<li><code>clientupdater</code></li>
+<li><code>dircleaner</code></li>
+<li><code>greenfog</code></li>
+<li><code>group</code></li>
+<li><code>groupassociation</code></li>
+<li><code>history</code></li>
+<li><code>hookevent</code></li>
+<li><code>host</code></li>
+<li><code>hostautologout</code></li>
+<li><code>hostscreensetting</code></li>
+<li><code>image</code></li>
+<li><code>imageassociation</code></li>
+<li><code>imagepartitiontype</code></li>
+<li><code>imagetype</code></li>
+<li><code>imaginglog</code></li>
+<li><code>inventory</code></li>
+<li><code>ipxe</code></li>
+<li><code>keysequence</code></li>
+<li><code>macaddressassociation</code></li>
+<li><code>module</code></li>
+<li><code>moduleassociation</code></li>
+<li><code>multicastsession</code></li>
+<li><code>multicastsessionsassociation</code></li>
+<li><code>nodefailure</code></li>
+<li><code>notifyevent</code></li>
+<li><code>os</code></li>
+<li><code>oui</code></li>
+<li><code>plugin</code></li>
+<li><code>powermanagement</code></li>
+<li><code>printer</code></li>
+<li><code>printerassociation</code></li>
+<li><code>pxemenuoptions</code></li>
+<li><code>scheduledtask</code></li>
+<li><code>service</code></li>
+<li><code>snapins</code></li>
+<li><code>snapinassociation</code></li>
+<li><code>snapingroupassociation</code></li>
+<li><code>snapinjob</code></li>
+<li><code>snapintask</code></li>
+<li><code>storagegroup</code></li>
+<li><code>storagenode</code></li>
+<li><code>task</code></li>
+<li><code>tasklog</code></li>
+<li><code>taskstate</code></li>
+<li><code>tasktype</code></li>
+<li><code>usercleanup</code></li>
+<li><code>usertracking</code></li>
+<li><code>virus</code></li>
+</ol>
+<h5 id="coretaskobjects">Core task objects</h5>
+<ol>
+<li><code>group</code></li>
+<li><code>host</code></li>
+<li><code>multicastsession</code></li>
+<li><code>snapinjob</code></li>
+<li><code>snapintask</code></li>
+<li><code>task</code></li>
+</ol>
+<h5 id="coreactivetaskobjects">Core active task objects</h5>
+<ol>
+<li><code>multicastsession</code></li>
+<li><code>scheduledtask</code></li>
+<li><code>snapinjob</code></li>
+<li><code>snapintask</code></li>
+<li><code>task</code></li>
+</ol>
+<hr>
+<h4 id="routesthatallowfilteringwithjsonbodypassed">Routes that allow <em>filtering</em> with JSON body passed</h4>
+<hr>
+<h6 id="get">GET</h6>
+<ol>
+<li><code>/fog/&lt;object&gt;</code></li>
+<li><code>/fog/&lt;objectactivetasktype&gt;/active</code></li>
+<li><code>/fog/&lt;objectactivetasktype&gt;/current</code></li>
+</ol>
+<hr>
+<h6 id="delete">DELETE</h6>
+<ol>
+<li><code>/fog/&lt;objectactivetasktype&gt;/cancel</code></li>
+</ol>
+<hr>
+<h3 id="pluginscompatibility">Plugin's Compatibility.</h3>
+<p>I have worked relatively hard to implement capability for plugins to also tie in with this.  This means hooks can be used to implement API level functionality with plugins or custom elements you'd like to use.</p>
+<hr>
+<h5 id="hookeventnameswhatcoreelementittiesinwith">Hook Event Names what core element it ties in with:</h5>
+<ol>
+<li><code>API_VALID_CLASSES</code>, variable to adjust is labeled 'validClasses'. Ties in with <code>&lt;object&gt;</code> items.</li>
+<li><code>API_TASKING_CLASSES</code>, variable to adjust is labeled 'validTaskingClasses'. Ties in with <objecttasktype> items.</li>
+<li><code>API_ACTIVE_TASK_CLASSES</code>, variable to adjust is labeled 'validActiveTasks'. Ties in with <objectactivetasktype> items.</li>
+<li><code>API_MASSDATA_MAPPING</code>, variables to adjust are labeled 'data', 'classname', and 'classman'. Operates on the &quot;list&quot; and &quot;search&quot; type routes.</li>
+<li><code>API_INDIVDATA_MAPPING</code>, variables to adjust are labeled 'data', 'classname', and 'class'. Operates on individual objects such as <code>/fog/&lt;object&gt;/&lt;IDOFOBJECT&gt;</code></li>
+<li><code>API_GETTER</code>, variables to adjust are labeled 'data', 'classname', and 'class'. Operations for all items and is used to present the return of data in a common way regardless of what object is being called.</li>
+</ol>
+<ul>
+<li>In regards to #6 of the Hook Event elements, think of it as this:<br>
+If I request information about a task, one of the elements of a task is the &quot;host&quot; object. The data presented in the &quot;Task&quot; return for a specific host will look the same in the task return as it would if you looked the host up individually.  For example, if the task is using a hostID of 7, the 'host' item in this element would look identical to the return data if you were go to route <code>/fog/host/7</code></li>
+</ul>
+<hr>
+<h5 id="listallactivetasks">List all active tasks:</h5>
+<pre><code>header('fog-api-token: &lt;FOG Configuration Page-&gt;FOG Settings-&gt;API Settings-&gt;FOG_API_TOKEN&gt;');
+header('fog-user-token: &lt;User management page-&gt;relevant user-&gt;API Settings-&gt;User API Token&gt;');
+http://fogserverip/fog/task/active
+</code></pre>
+<p>So let's do this command line style:<br>
+Let's just say your api token is abcde<br>
+Let's just say your user token is fghij<br>
+List all current/active tasks is a GET request.<br>
+URL for now is just fogserver</p>
+<pre><code>curl -H 'fog-api-token: abcde' -H 'fog-user-token: fghij' -X GET http://fogserver/fog/task/current -o listalltasks.json
+</code></pre>
+<p>This will list all current/active tasks to a file in the current working directory named listalltasks.json</p>
+<p>For creating a snapin task, this depends how you plan to do it.  To be honest, while the option is available, it's not something I've worked overly hard to get working &quot;natively&quot;.  It was originally only designed to allow host and group, though I saw the appeal and added capabilities.</p>
+<p>So let's just say you have a snapin associated to a host.</p>
+<p>The snapin ID is: 6<br>
+The host ID is: 1</p>
+<p>This would be a POST request as per the earlier information.</p>
+<p>The URL you would call would be:</p>
+<p><a href="http://fogserver/fog/host/1/task">http://fogserver/fog/host/1/task</a></p>
+<p>The post requires some information, and luckily I kind of documented the &quot;maximum&quot; and &quot;minimum&quot; information for creating a tasking in this way.</p>
+<p>The &quot;data to send&quot; would be, at minimum:</p>
+<pre><code>{
+    &quot;taskTypeID&quot;: &lt;IDOFTASKTYPETOUSE&gt;
+}
+</code></pre>
+<p>For a &quot;snapin&quot; task, this is ID's 12 or 13.  important to remember which is a single snapin, vs. all snapin though.</p>
+<p>The &quot;full&quot; information you could send for tasking in a manner as above is:</p>
+<pre><code>{
+    &quot;taskTypeID&quot;: &lt;IDOFTASKTYPE&gt;,
+    &quot;taskName&quot;: &quot;NameToGiveTasking&quot;,
+    &quot;shutdown&quot;: &lt;bool&gt;true/false,
+    &quot;debug&quot;: &lt;bool&gt;true/false,
+    &quot;deploySnapins&quot;: &lt;bool&gt;/&lt;IDOFSNAPIN or -1 for all&gt;,
+    &quot;passreset&quot;: &quot;what to change password if passreset task&quot;,
+    &quot;sessionjoin&quot;: &quot;&lt;SessionNameToJoin&gt;&quot;,
+    &quot;wol&quot;: &lt;bool&gt;
+}
+</code></pre>
+<p>In your case, with a specific known host and snapin to send you could do:</p>
+<pre><code>curl -H 'fog-api-token: abcde' -H 'fog-user-token: fghij' -H 'Content-Type: application/json' -X POST -d '{&quot;taskTypeID&quot;:13,&quot;deploySnapins&quot;:6}' http://fogserver/fog/host/1/task
+</code></pre>
+<p>This should create the tasking for you as you described. (Task Type ID 13 = Single Snapin Task, deploy Snapins is true/false/-1 = <code>all/&lt;IDOFSNAPIN&gt;</code></p>
+<!--kg-card-end: markdown-->

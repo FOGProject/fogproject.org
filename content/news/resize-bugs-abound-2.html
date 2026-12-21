@@ -1,0 +1,18 @@
+---
+title: "Resize Bugs Abound"
+slug: "resize-bugs-abound-2"
+date: "2015-05-28 21:49:10"
+lastmod: "2015-05-29 15:16:49"
+authors: ["Tom Elliott"]
+tags: []
+ghost_id: "5bf82e604fa3953a407da016"
+---
+<!--kg-card-begin: markdown--><p>All,</p>
+<p>I realize the last few init's for our imaging system has been......broken.</p>
+<p>I know most probably did not realize this.  I can tell you the &quot;broken&quot; images came around Revision 3345.  I thought it was fixed in 3396, but I thought wrong.</p>
+<p>I am making a public apology as I really did not know it was still an issue.</p>
+<p>That all said, the new init's in SVN work 100%.  This means the random images that don't expand or won't fit on a disk should be fixed.</p>
+<h6 id="wordsofcaution">Words of caution</h6>
+<p>Using an SVN Release of FOG in a production environment is frowned upon, but not unrealistic either.  What this ultimately means is if you are using it in production, images that were uploaded from 3345 up until 3487 will likely not be really re-sizable.  Images that weren't expanding properly should now expand properly.  Easiest way to fix this issue is to find a disk of the original size or larger.  Download it, then re-upload it maintaining it as re-sizable.  This should properly shrink your image.</p>
+<p>Again my apologies.</p>
+<!--kg-card-end: markdown-->
