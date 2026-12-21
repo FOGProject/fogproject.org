@@ -36,7 +36,9 @@ jobs:
   # A push made with the workflow token starts no new run, so `build` below
   # checks out main again to pick the post up in this same run.
   posts:
-    if: github.event_name != 'pull_request'
+    # Only main gets posts; a failure here must not stop the deploy below.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    continue-on-error: true
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -65,8 +67,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # main again, so a post `posts` just pushed is in this build.
-          ref: ${{ github.event_name != 'pull_request' && 'main' || '' }}
+          # The branch tip again, so a post `posts` just pushed is in this build.
+          ref: ${{ github.event_name != 'pull_request' && github.ref || '' }}
       - name: Install Hugo
         run: |
           curl -fsSL -o "$RUNNER_TEMP/hugo.deb" \
