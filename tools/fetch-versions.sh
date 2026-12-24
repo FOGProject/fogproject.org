@@ -8,7 +8,7 @@
 # Each value is what a server on that branch reports (.githooks/lib/fog-version.sh
 # in FOGProject/fogproject):
 #   stable  the highest X.Y.Z or X.Y.Z.N release, with .0 added to a three-part tag
-#   dev     the release in dev-branch's System.php, plus the commits since it
+#   dev     the newest X.Y.Z tag dev-branch contains, plus the commits since it
 #   beta    the highest working-X.Y branch as X.Y.0-beta, plus the commits since master
 #   rc      System.php on the highest rc-* branch
 # beta and rc are null when that branch does not exist.
@@ -29,48 +29,73 @@ auth=""
 
 get() { curl -fsS --retry 3 ${auth:+-H "$auth"} "$api/$1"; }
 
+# Every branch and tag as "<sha><tab><ref>", read once. The lookups below use
+# the sha: raw.githubusercontent serves a branch NAME from a cache for up to
+# 300 s, which can give the file from before the push that started this build.
+refs=$(git ls-remote https://github.com/FOGProject/fogproject.git 'refs/heads/*' 'refs/tags/*')
+
+# The commit sha of ref $1. Fails when there is no such ref. An annotated tag
+# is an object of its own; git lists the commit it points to as "<ref>^{}".
+sha() {
+    printf '%s\n' "$refs" | awk -v r="$1" '
+        $2 == r { c = c ? c : $1 }
+        $2 == r "^{}" { c = $1 }
+        END { if (c == "") exit 1; print c }'
+}
+
+# The names under $1 (refs/heads/ or refs/tags/) that match the pattern $2,
+# highest version last. Prints nothing when there is none.
+names() {
+    printf '%s\n' "$refs" | awk -v p="$1" 'index($2, p) == 1 { print substr($2, length(p) + 1) }' |
+        { grep -E "^$2\$" || true; } | sort -V
+}
+
 # "<ahead> <behind>" for head $2 against base $1. The large files[] list is on
 # page 1 only, so page 2 keeps the answer small.
-compare() { get "compare/$1...$2?per_page=1&page=2" | jq -er '"\(.ahead_by) \(.behind_by)"'; }
-
-# The FOG_VERSION committed on branch $1.
-source_version() {
-    curl -fsS --retry 3 "$raw/$1/packages/web/src/Base/System.php" |
-        sed -n "s/.*define('FOG_VERSION', *'\([0-9A-Za-z.-]*\)').*/\1/p" | grep .
+compare() {
+    get "compare/$1...$2?per_page=1&page=2" |
+        jq -er 'if ([.ahead_by, .behind_by] | all(type == "number")) then "\(.ahead_by) \(.behind_by)" else empty end'
 }
 
-# The highest branch named $1X.Y (or $1X.Y.Z), or nothing.
-highest_branch() {
-    # "|| return" so a failed lookup is never read as "no such branch".
-    refs=$(get "git/matching-refs/heads/$1") || return 1
-    printf '%s' "$refs" | jq -r '.[].ref | ltrimstr("refs/heads/")' |
-        { grep -E "^$1[0-9]+(\.[0-9]+)+\$" || true; } | sort -V | tail -n1
-}
+master=$(sha refs/heads/master)
 
 releases=$(get "releases?per_page=100")
 stable=$(printf '%s' "$releases" | jq -r '.[] | select((.draft or .prerelease) | not) | .tag_name' |
     grep -E '^[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)?$' | sort -V | tail -n1)
 case $stable in *.*.*.*) ;; *) stable=$stable.0 ;; esac
 
-base=$(source_version dev-branch | cut -d. -f1-3)
-# Count from the release tag when dev-branch contains it, else from master.
-count=$(compare "$base" dev-branch 2>/dev/null) || count="x x"
-[ "${count#* }" = 0 ] || count=$(compare master dev-branch)
-dev=$base.${count% *}
+# A release tag can exist before dev-branch contains it, so take the newest one
+# that is not ahead of dev-branch. Five are enough: only the newest can be new.
+dev=""
+head=$(sha refs/heads/dev-branch)
+for tag in $(names refs/tags/ '[0-9]+\.[0-9]+\.[0-9]+' | tail -n5 | sort -rV); do
+    base=$(sha "refs/tags/$tag")
+    count=$(compare "$base" "$head")
+    if [ "${count#* }" = 0 ]; then dev=$tag.${count% *}; break; fi
+done
 
 beta=""
-branch=$(highest_branch working-)
+branch=$(names refs/heads/ 'working-[0-9]+\.[0-9]+' | tail -n1)
 if [ -n "$branch" ]; then
-    count=$(compare master "$branch")
+    head=$(sha "refs/heads/$branch")
+    count=$(compare "$master" "$head")
     beta=${branch#working-}.0-beta.${count% *}
 fi
 
 rc=""
-branch=$(highest_branch rc-)
-[ -z "$branch" ] || rc=$(source_version "$branch")
+branch=$(names refs/heads/ 'rc-[0-9]+(\.[0-9]+)+' | tail -n1)
+if [ -n "$branch" ]; then
+    head=$(sha "refs/heads/$branch")
+    source=$(curl -fsS --retry 3 "$raw/$head/packages/web/src/Base/System.php")
+    rc=$(printf '%s\n' "$source" |
+        sed -n "s/.*define('FOG_VERSION', *'\([0-9A-Za-z.-]*\)').*/\1/p" | grep .)
+fi
 
 # Refuse to publish a value no server could report.
-printf '%s\n' "$stable" "$dev" | grep -Evq '^[0-9]+(\.[0-9]+){3}$' && { echo "bad version: $stable / $dev" >&2; exit 1; }
+check() { printf '%s\n' "$2" | grep -Eq "^$3\$" || { echo "bad $1 version: '$2'" >&2; exit 1; }; }
+check stable "$stable" '[0-9]+(\.[0-9]+){3}'
+check dev "$dev" '[0-9]+(\.[0-9]+){3}'
+check beta "$beta" '([0-9]+\.[0-9]+\.0-beta\.[0-9]+)?'
 
 mkdir -p "$root/static"
 jq -n --arg generated "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \

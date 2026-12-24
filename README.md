@@ -34,7 +34,7 @@ The download page (`/download.html`) is built from the latest
 
 `https://fogproject.org/versions.json` lists the newest version of each FOG
 branch: `stable`, `dev`, `beta` (the highest `working-X.Y`) and `rc`.
-`tools/fetch-versions.sh` writes it on every build, at least hourly. The file is
+`tools/fetch-versions.sh` writes it on every build. A build is scheduled every hour, but GitHub can start one late. The file is
 not in git.
 
 It is a static file, so it also works on GitHub Pages. It cannot answer the POST
