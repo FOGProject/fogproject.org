@@ -9,7 +9,8 @@
 # in FOGProject/fogproject):
 #   stable  the highest X.Y.Z or X.Y.Z.N release, with .0 added to a three-part tag
 #   dev     the newest X.Y.Z tag dev-branch contains, plus the commits since it
-#   beta    the highest working-X.Y branch as X.Y.0-beta, plus the commits since master
+#   beta    the highest working-X.Y branch as X.Y.0-beta, plus the commits since the
+#           1.6.0 release commit
 #   rc      System.php on the highest rc-* branch
 # beta and rc are null when that branch does not exist, or has no RC yet.
 #
@@ -59,7 +60,9 @@ compare() {
         jq -er 'if ([.ahead_by, .behind_by] | all(type == "number")) then "\(.ahead_by) \(.behind_by)" else empty end'
 }
 
-master=$(sha refs/heads/master)
+# beta_base in fog-version.sh: the 1.6.0 release commit, which never moves. A count
+# from master dropped at every release (FOGProject/fogproject#3648).
+beta_base=e445a422e9512ffe1a8e8ab57490dde1165f7de5
 
 releases=$(get "releases?per_page=100")
 stable=$(printf '%s' "$releases" | jq -r '.[] | select((.draft or .prerelease) | not) | .tag_name' |
@@ -80,7 +83,7 @@ beta=""
 branch=$(names refs/heads/ 'working-[0-9]+\.[0-9]+' | tail -n1)
 if [ -n "$branch" ]; then
     head=$(sha "refs/heads/$branch")
-    count=$(compare "$master" "$head")
+    count=$(compare "$beta_base" "$head")
     beta=${branch#working-}.0-beta.${count% *}
 fi
 
