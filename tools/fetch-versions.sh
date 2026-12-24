@@ -11,7 +11,7 @@
 #   dev     the newest X.Y.Z tag dev-branch contains, plus the commits since it
 #   beta    the highest working-X.Y branch as X.Y.0-beta, plus the commits since master
 #   rc      System.php on the highest rc-* branch
-# beta and rc are null when that branch does not exist.
+# beta and rc are null when that branch does not exist, or has no RC yet.
 #
 # The file is as old as the last build, so a server can be NEWER than it. Compare
 # by order; "not equal" does not mean "out of date".
@@ -27,12 +27,14 @@ raw=https://raw.githubusercontent.com/FOGProject/fogproject
 auth=""
 [ -n "${GITHUB_TOKEN:-}" ] && auth="Authorization: Bearer $GITHUB_TOKEN"
 
-get() { curl -fsS --retry 3 ${auth:+-H "$auth"} "$api/$1"; }
+# The time limit turns a stalled connection into a failed lookup.
+fetch() { curl -fsS --retry 3 --connect-timeout 15 --max-time 60 "$@"; }
+get() { fetch ${auth:+-H "$auth"} "$api/$1"; }
 
 # Every branch and tag as "<sha><tab><ref>", read once. The lookups below use
 # the sha: raw.githubusercontent serves a branch NAME from a cache for up to
 # 300 s, which can give the file from before the push that started this build.
-refs=$(git ls-remote https://github.com/FOGProject/fogproject.git 'refs/heads/*' 'refs/tags/*')
+refs=$(timeout 60 git ls-remote https://github.com/FOGProject/fogproject.git 'refs/heads/*' 'refs/tags/*')
 
 # The commit sha of ref $1. Fails when there is no such ref. An annotated tag
 # is an object of its own; git lists the commit it points to as "<ref>^{}".
@@ -86,9 +88,12 @@ rc=""
 branch=$(names refs/heads/ 'rc-[0-9]+(\.[0-9]+)+' | tail -n1)
 if [ -n "$branch" ]; then
     head=$(sha "refs/heads/$branch")
-    source=$(curl -fsS --retry 3 "$raw/$head/packages/web/src/Base/System.php")
+    source=$(fetch "$raw/$head/packages/web/src/Base/System.php")
     rc=$(printf '%s\n' "$source" |
         sed -n "s/.*define('FOG_VERSION', *'\([0-9A-Za-z.-]*\)').*/\1/p" | grep .)
+    # A new rc branch holds the last release until its first RC is stamped.
+    # No RC exists yet then, so publish none.
+    if printf '%s\n' "$rc" | grep -Eq '^[0-9]+(\.[0-9]+)+$'; then rc=""; fi
 fi
 
 # Refuse to publish a value no server could report.
@@ -96,6 +101,7 @@ check() { printf '%s\n' "$2" | grep -Eq "^$3\$" || { echo "bad $1 version: '$2'"
 check stable "$stable" '[0-9]+(\.[0-9]+){3}'
 check dev "$dev" '[0-9]+(\.[0-9]+){3}'
 check beta "$beta" '([0-9]+\.[0-9]+\.0-beta\.[0-9]+)?'
+check rc "$rc" '([0-9]+(\.[0-9]+)+-RC-[0-9]+)?'
 
 mkdir -p "$root/static"
 jq -n --arg generated "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
