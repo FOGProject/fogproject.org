@@ -2,7 +2,7 @@
 # web server, which pulls it with tools/server/sync-site.sh. GitHub Pages gets
 # a preview copy: fogproject.org itself stays on the web server, because every
 # FOG install calls fogproject.org/version/ (a PHP service).
-# The schedule keeps the download page on the latest FOG release; GitHub
+# The hourly schedule keeps versions.json and the download page current; GitHub
 # turns scheduled runs off after 60 days with no commit, so a release
 # workflow should also send repository_dispatch (type: fog-release).
 name: pages
@@ -12,7 +12,7 @@ on:
     branches: [main]
   pull_request:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 * * * *"
   repository_dispatch:
     types: [fog-release]
   workflow_dispatch:
@@ -79,6 +79,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: sh tools/fetch-release.sh .
+      - name: Fetch the newest version of each FOG branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: sh tools/fetch-versions.sh .
       - id: pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5

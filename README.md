@@ -30,6 +30,17 @@ The download page (`/download.html`) is built from the latest
 `FOGProject/fogproject` release by `tools/fetch-release.sh`, which writes
 `data/release.json` at build time. The file is not in git.
 
+## Version check file
+
+`https://fogproject.org/versions.json` lists the newest version of each FOG
+branch: `stable`, `dev`, `beta` (the highest `working-X.Y`) and `rc`.
+`tools/fetch-versions.sh` writes it on every build. A build is scheduled every hour, but GitHub can start one late. The file is
+not in git.
+
+It is a static file, so it also works on GitHub Pages. It cannot answer the POST
+that FOG 1.6 to 1.8 send to `/version/index.php`; FOGProject/fog-version-check
+still does that. A server can be newer than the file, so compare by order.
+
 ## Write a news post
 
 Add `content/news/<slug>.md`:
@@ -53,7 +64,7 @@ tags like `1.8.1.30`) gets a post, `content/news/fog-<version>-released.md`,
 written by `tools/release-posts.sh` in the `posts` job. Its body is the
 release notes, so write those for readers. Edit the post afterwards like any
 other file. A release triggers the build at once (`fog-release` dispatch);
-the 6-hourly build catches anything missed.
+the hourly build catches anything missed.
 
 ## Preview locally
 

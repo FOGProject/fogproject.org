@@ -5,3 +5,4 @@
 /data/release.json
 # A Ghost export holds password hashes and API keys. Never commit one.
 *.ghost.*.json
+/static/versions.json
