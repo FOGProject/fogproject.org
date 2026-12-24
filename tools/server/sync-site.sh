@@ -25,7 +25,10 @@ if [ ! -d "$CHECKOUT/.git" ]; then
     git clone -q --branch site --single-branch "$REPO" "$CHECKOUT"
 fi
 # cd, not git -C: the server's git (1.8.3 on CentOS 7) predates -C.
-(cd "$CHECKOUT" && git fetch -q origin site && git reset -q --hard origin/site)
+# The full refspec matters: before git 1.8.4, "git fetch origin site" does not
+# move origin/site, so the reset below would keep the first build forever.
+(cd "$CHECKOUT" && git fetch -q origin +refs/heads/site:refs/remotes/origin/site &&
+    git reset -q --hard origin/site)
 
 apply=
 dry=--dry-run
