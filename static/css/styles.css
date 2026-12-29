@@ -217,6 +217,7 @@ html, body {
 .news-post img { max-width: 100%; height: auto; }
 .news-post pre { overflow-x: auto; }
 /* The FOG screens on the home page (js/screens.js). The laptop is drawn here, so it is sharp at any size. */
+.fog-screens__desk { position: relative; }
 .fog-screens { max-width: 860px; margin: 0 auto; text-align: center; }
 .fog-screens__lid {
   margin: 0 7%;
@@ -256,6 +257,15 @@ html, body {
 .fog-screens__pick[aria-current] { border-bottom-color: currentColor; font-weight: 500; }
 .fog-screens__pause .material-icons { font-size: 20px; vertical-align: middle; }
 .fog-screens__note { margin: 8px 0 0; font-size: 13px; }
+/* The small computer: below the laptop, or beside it where the window has the room. */
+.fog-client { width: 270px; margin: 24px auto 0; }
+.fog-client__screen { padding: 8px; background: #24272a; border-radius: 8px; }
+.fog-client video { display: block; width: 100%; height: auto; background: #000; }
+.fog-client__stand { width: 34%; height: 20px; margin: 0 auto; background: linear-gradient(#8d9399 60%, #b4b8bd 60%); clip-path: polygon(36% 0, 64% 0, 66% 60%, 100% 60%, 100% 100%, 0 100%, 0 60%, 34% 60%); }
+.fog-client figcaption { margin-top: 6px; font-size: 13px; line-height: 18px; }
+@media (min-width: 1320px) {
+  .fog-client { position: absolute; right: -215px; bottom: -24px; margin: 0; }
+}
 @media (prefers-reduced-motion: reduce) { .fog-screens__view img { transition: none; } }
 
 /* The other header links were too faint to read well (3.0:1). */
@@ -288,6 +298,7 @@ html, body {
   .mdl-demo hr { border-top-color: #4a5057; }
   .fog-screens__lid { background: #4a4f54; }
   .fog-screens__view { background: #15181b; }
+  .fog-client__screen { background: #4a4f54; }
   .fog-screens__base { background: linear-gradient(#8d9399, #5c6268); }
   .fog-screens__controls button:hover { background: rgba(255,255,255,.1); }
 }

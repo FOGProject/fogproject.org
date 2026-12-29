@@ -1,4 +1,4 @@
-// The FOG screens on the home page: shows each one for 5 seconds.
+// The FOG screens on the home page: shows each one for 5 seconds, and plays the clip of the small computer.
 (function () {
   'use strict';
   var SHOW_MS = 5000;
@@ -7,6 +7,7 @@
   var shots = root.querySelectorAll('.fog-screens__view img');
   var picks = root.querySelectorAll('.fog-screens__pick');
   var pause = root.querySelector('.fog-screens__pause');
+  var clip = root.querySelector('.fog-client video');
   var at = 0;
   var timer = null;
   // A visitor who asked for less motion starts with the rotation off.
@@ -41,6 +42,12 @@
   function run() {
     clearInterval(timer);
     timer = playing && !held && !document.hidden ? setInterval(next, SHOW_MS) : null;
+    if (playing && !document.hidden) {
+      // A browser can refuse to play, for example to save power. Its still picture stays.
+      clip.play().catch(function () {});
+    } else {
+      clip.pause();
+    }
   }
 
   function setPlaying(on) {

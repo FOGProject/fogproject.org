@@ -12,6 +12,7 @@ title: "FOG Project"
                 </br>
                 <!-- The FOG screens, 5 seconds each: js/screens.js. Without JavaScript the first one stays. -->
                 <div class="fog-screens" id="fog-screens" role="group" aria-roledescription="carousel" aria-label="Screens of the FOG web interface">
+                  <div class="fog-screens__desk">
                   <div class="fog-screens__lid">
                     <div class="fog-screens__view">
                       <picture>
@@ -37,6 +38,18 @@ title: "FOG Project"
                     </div>
                   </div>
                   <div class="fog-screens__base"></div>
+                  <figure class="fog-client">
+                    <div class="fog-client__screen">
+                      <video muted loop playsinline preload="none" width="720" height="400" poster="images/screens/client.webp"
+                         aria-label="The screen of a computer that receives its image: Partclone writes the disk, and two progress bars fill up">
+                        <source src="images/screens/client.webm" type="video/webm">
+                        <source src="images/screens/client.mp4" type="video/mp4">
+                      </video>
+                    </div>
+                    <div class="fog-client__stand"></div>
+                    <figcaption>A computer receives its image (3x speed)</figcaption>
+                  </figure>
+                  </div>
                   <div class="fog-screens__controls" hidden>
                     <button type="button" class="fog-screens__pause" aria-label="Pause"><i class="material-icons" aria-hidden="true">pause</i></button>
                     <button type="button" class="fog-screens__pick" aria-current="true">Dashboard</button>

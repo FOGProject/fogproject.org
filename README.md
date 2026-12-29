@@ -31,6 +31,9 @@ The home page shows four FOG screens in turn, from `static/images/screens/`
 the files and keep the names. Then set
 the FOG version and channel in the note below them in `content/_index.html`.
 
+The small computer beside the laptop plays `client.webm` or `client.mp4`
+(720x400, no sound) from the same folder, and shows `client.webp` until then.
+
 The download page (`/download.html`) is built from the latest
 `FOGProject/fogproject` release by `tools/fetch-release.sh`, which writes
 `data/release.json` at build time. The file is not in git.
