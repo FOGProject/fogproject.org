@@ -262,8 +262,12 @@ html, body {
 .mdl-demo .mdl-layout__tab-bar .mdl-layout__tab { color: rgba(255,255,255,.88); }
 .mdl-demo .mdl-layout__tab-bar .mdl-layout__tab.is-active { color: #fff; }
 
+/* The MDL selection color is light, so selected light text could not be read. */
+.hljs::selection, .hljs ::selection { background: #1f5f82; color: #fff; }
+
 /* Dark mode: follows the setting of the visitor's device. The !important ones answer an !important color in the MDL stylesheets. */
 @media (prefers-color-scheme: dark) {
+  ::selection { background: #1f5f82; color: #fff; }
   .mdl-demo.mdl-color--grey-100 { background-color: #15181b !important; }
   .mdl-demo.mdl-color-text--grey-700 { color: #c9ced3 !important; }
   .mdl-demo section.section--footer.mdl-color--white { background-color: #1e2226 !important; }
