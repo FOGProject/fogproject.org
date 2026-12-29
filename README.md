@@ -26,6 +26,10 @@ The pages are HTML files in `content/`: `_index.html` (home), `about.html`,
 pull request. The shared header, navigation and footer are in
 `layouts/_default/baseof.html`.
 
+The home page shows four FOG screens in turn, from `static/images/screens/`
+(1720x1075 WebP). To update them, replace the files and keep the names. Then set
+the FOG version and channel in the note below them in `content/_index.html`.
+
 The download page (`/download.html`) is built from the latest
 `FOGProject/fogproject` release by `tools/fetch-release.sh`, which writes
 `data/release.json` at build time. The file is not in git.

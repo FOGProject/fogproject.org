@@ -14,7 +14,8 @@
     <link rel="stylesheet" href="{{ "css/tomorrow-night-eighties.css" | relURL }}">    
     <link rel="stylesheet" href="{{ "css/material.min.css" | relURL }}">
     <link rel="stylesheet" href="{{ "css/material.fog.css" | relURL }}" /> 
-    <link rel="stylesheet" href="{{ "css/styles.css" | relURL }}">
+    {{- /* The web server sends no cache rule, so a browser can keep an old copy for days. The hash makes a changed file a new address. */}}
+    <link rel="stylesheet" href="{{ "css/styles.css" | relURL }}?v={{ readFile "static/css/styles.css" | md5 }}">
   </head>
   <body class="mdl-demo mdl-color--grey-100 mdl-color-text--grey-700 mdl-base">
     {{- $tab := .Params.tab | default (cond .IsHome "home" .Section) }}
@@ -77,5 +78,8 @@
     <script src="{{ "js/highlight.pack.js" | relURL }}"></script>
     <script>hljs.initHighlightingOnLoad();</script>
     <script src="{{ "js/material.min.js" | relURL }}"></script>
+    {{- if .IsHome }}
+    <script src="{{ "js/screens.js" | relURL }}?v={{ readFile "static/js/screens.js" | md5 }}"></script>
+    {{- end }}
   </body>
 </html>

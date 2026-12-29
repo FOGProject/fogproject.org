@@ -216,3 +216,44 @@ html, body {
 .news-item { margin-bottom: 1.5em; }
 .news-post img { max-width: 100%; height: auto; }
 .news-post pre { overflow-x: auto; }
+/* The FOG screens on the home page (js/screens.js). The laptop is drawn here, so it is sharp at any size. */
+.fog-screens { max-width: 860px; margin: 0 auto; text-align: center; }
+.fog-screens__lid {
+  margin: 0 7%;
+  padding: 2.2% 1.8% 2.4%;
+  background: #3c4043;
+  border-radius: 14px 14px 0 0;
+}
+.fog-screens__view { position: relative; aspect-ratio: 1720 / 1075; background: #fff; overflow: hidden; }
+.fog-screens__view img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity .6s;
+}
+.fog-screens__view img.is-shown { opacity: 1; }
+.fog-screens__base {
+  height: 16px;
+  background: linear-gradient(#e3e5e8, #b4b8bd);
+  border-radius: 2px 2px 14px 14px;
+}
+.fog-screens__controls { margin-top: 20px; }
+.fog-screens__controls[hidden] { display: none; }
+.fog-screens__controls button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.fog-screens__controls button:hover { background: rgba(0,0,0,.06); }
+.fog-screens__pick[aria-current] { border-bottom-color: currentColor; font-weight: 500; }
+.fog-screens__pause .material-icons { font-size: 20px; vertical-align: middle; }
+.fog-screens__note { margin: 8px 0 0; font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .fog-screens__view img { transition: none; } }
