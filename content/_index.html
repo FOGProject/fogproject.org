@@ -10,7 +10,31 @@ title: "FOG Project"
             <div class="mdl-cell mdl-cell--12-col">
                 </br>
                 </br>
-                <center><img src="images/laptop.png" width="80%"></img><p>User interface shown will be available in a future release</p></center>
+                <!-- The FOG screens, 5 seconds each: js/screens.js. Without JavaScript the first one stays. -->
+                <div class="fog-screens" id="fog-screens" role="group" aria-roledescription="carousel" aria-label="Screens of the FOG web interface">
+                  <div class="fog-screens__lid">
+                    <div class="fog-screens__view">
+                      <img class="is-shown" src="images/screens/dashboard.webp" width="1720" height="1075"
+                           alt="The FOG dashboard: storage activity, disk usage, running tasks with progress bars, and a graph of the computers imaged in the last 30 days">
+                      <img src="images/screens/tasks.webp" width="1720" height="1075" loading="lazy" aria-hidden="true"
+                           alt="The FOG task list: computers that receive an image, each with a progress bar, the time left and the speed">
+                      <img src="images/screens/image.webp" width="1720" height="1075" loading="lazy" aria-hidden="true"
+                           alt="The FOG form that creates an image: name, description, path, compression, operating system and image type">
+                      <img src="images/screens/notices.webp" width="1720" height="1075" loading="lazy" aria-hidden="true"
+                           alt="The FOG dashboard with notices at the top: computers and agents that wait for approval, and a setting to choose">
+                    </div>
+                  </div>
+                  <div class="fog-screens__base"></div>
+                  <div class="fog-screens__controls" hidden>
+                    <button type="button" class="fog-screens__pause" aria-label="Pause"><i class="material-icons" aria-hidden="true">pause</i></button>
+                    <button type="button" class="fog-screens__pick" aria-current="true">Dashboard</button>
+                    <button type="button" class="fog-screens__pick">Tasks</button>
+                    <button type="button" class="fog-screens__pick">Create an image</button>
+                    <button type="button" class="fog-screens__pick">Notices</button>
+                  </div>
+                  <p class="fog-screens__note">Images from the FOG 1.9 Beta channel</p>
+                </div>
+                <script src="js/screens.js" defer></script>
                 
                 </br>
                 </br>
