@@ -268,6 +268,12 @@ html, body {
 }
 @media (prefers-reduced-motion: reduce) { .fog-screens__view img { transition: none; } }
 
+/* One row of links, and more rows only where the window is narrow. */
+.site-footer { padding: 12px 24px; background: #424242; color: #d6d6d6; font-size: 13px; line-height: 24px; }
+.site-footer ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; margin: 0; padding: 0; list-style: none; }
+.mdl-demo main .site-footer li a { color: inherit; font-weight: 400; text-decoration: none; }
+.mdl-demo main .site-footer li a:hover, .mdl-demo main .site-footer li a:focus { color: #fff; text-decoration: underline; }
+
 /* The other header links were too faint to read well (3.0:1). */
 .mdl-demo .mdl-layout__tab-bar .mdl-layout__tab { color: rgba(255,255,255,.88); }
 .mdl-demo .mdl-layout__tab-bar .mdl-layout__tab.is-active { color: #fff; }
@@ -282,9 +288,7 @@ html, body {
   .mdl-demo.mdl-color-text--grey-700 { color: #c9ced3 !important; }
   .mdl-demo section.section--footer.mdl-color--white { background-color: #1e2226 !important; }
   .mdl-demo main a:not(.mdl-button) { color: #5cb8e0; }
-  .mdl-demo .mdl-mega-footer { background-color: #0e1012; }
-  .mdl-demo .mdl-mega-footer a:not(.mdl-button),
-  .mdl-demo .mdl-mega-footer--heading { color: #c9ced3; }
+  .site-footer { background: #0e1012; color: #c9ced3; }
   .mdl-demo .mdl-card { background-color: #1e2226; }
   .mdl-demo .mdl-card__supporting-text,
   .mdl-demo .mdl-list__item,
