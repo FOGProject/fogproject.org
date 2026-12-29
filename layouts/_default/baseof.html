@@ -38,41 +38,18 @@
         {{ block "main" . }}{{ end }}
 
           <div class="mdl-layout-spacer"></div>
-        <footer class="mdl-mega-footer">
-          <div class="mdl-mega-footer--middle-section">
-            <div class="mdl-mega-footer--drop-down-section">
-              <input class="mdl-mega-footer--heading-checkbox" type="checkbox" checked>
-              <h1 class="mdl-mega-footer--heading">Features</h1>
-              <ul class="mdl-mega-footer--link-list">
-                <li><a href="https://docs.fogproject.org/en/latest/installation/client/install-fog-agent/">Remote Computer Management</a></li>
-                <li><a href="https://docs.fogproject.org/en/latest/management/web/site-scoping/">Multi-site Installations</a></li>
-              </ul>
-            </div>
-            <div class="mdl-mega-footer--drop-down-section">
-              <input class="mdl-mega-footer--heading-checkbox" type="checkbox" checked>
-              <h1 class="mdl-mega-footer--heading">Resources</h1>
-              <ul class="mdl-mega-footer--link-list">
-                <li><a href="https://docs.fogproject.org">Documentation</a></li>
-                <li><a href="https://forums.fogproject.org">Forums</a></li>
-                <li><a href="{{ "news/" | relURL }}">News</a></li>
-                <li><a href="https://discord.gg/gZ7DC2ThxF">Discord</a></li>
-              </ul>
-            </div>
-            <div class="mdl-mega-footer--drop-down-section">
-              <input class="mdl-mega-footer--heading-checkbox" type="checkbox" checked>
-              <h1 class="mdl-mega-footer--heading">For Developers</h1>
-              <ul class="mdl-mega-footer--link-list">
-                <li><a href="https://github.com/FOGProject/">GitHub</a></li>
-                <!--// <li><a href="https://waffle.io/FOGProject/fog-too">Roadmap</a></li> //-->
-              </ul>
-            </div>
-          </div>
-          <div class="mdl-mega-footer--bottom-section">
-            <ul class="mdl-mega-footer--link-list">
-              <li><a href="mailto:contact@fogproject.org">contact@fogproject.org</a></li>
-              <li>Copyright © FOG Project 2012-{{ now.Year }}</li>
-            </ul>
-          </div>
+        <footer class="site-footer">
+          <ul>
+            <li><a href="https://docs.fogproject.org">Documentation</a></li>
+            <li><a href="https://forums.fogproject.org">Forums</a></li>
+            <li><a href="https://discord.gg/gZ7DC2ThxF">Discord</a></li>
+            <li><a href="https://github.com/FOGProject/">GitHub</a></li>
+            <li><a href="{{ "news/" | relURL }}">News</a></li>
+            <li><a href="https://docs.fogproject.org/en/latest/installation/client/install-fog-agent/">Remote Computer Management</a></li>
+            <li><a href="https://docs.fogproject.org/en/latest/management/web/site-scoping/">Multi-site Installations</a></li>
+            <li><a href="mailto:contact@fogproject.org">contact@fogproject.org</a></li>
+            <li>© FOG Project 2012-{{ now.Year }}</li>
+          </ul>
         </footer>
       </main>
     </div>
