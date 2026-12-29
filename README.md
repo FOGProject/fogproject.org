@@ -27,12 +27,19 @@ pull request. The shared header, navigation and footer are in
 `layouts/_default/baseof.html`.
 
 The home page shows four FOG screens in turn, from `static/images/screens/`
-(1720x1075 WebP). To update them, replace the files and keep the names. Then set
+(1720x1075 WebP). Each has a light and a `-dark` file. To update them, replace
+the files and keep the names. Then set
 the FOG version and channel in the note below them in `content/_index.html`.
 
 The download page (`/download.html`) is built from the latest
 `FOGProject/fogproject` release by `tools/fetch-release.sh`, which writes
 `data/release.json` at build time. The file is not in git.
+
+## Dark mode
+
+The site follows the light or dark setting of the visitor's device. The dark
+colors are at the end of `static/css/styles.css`. A page that sets a color of
+its own needs a dark one there too.
 
 ## Version check file
 

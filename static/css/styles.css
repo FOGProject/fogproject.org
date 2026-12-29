@@ -257,3 +257,33 @@ html, body {
 .fog-screens__pause .material-icons { font-size: 20px; vertical-align: middle; }
 .fog-screens__note { margin: 8px 0 0; font-size: 13px; }
 @media (prefers-reduced-motion: reduce) { .fog-screens__view img { transition: none; } }
+
+/* The other header links were too faint to read well (3.0:1). */
+.mdl-demo .mdl-layout__tab-bar .mdl-layout__tab { color: rgba(255,255,255,.88); }
+.mdl-demo .mdl-layout__tab-bar .mdl-layout__tab.is-active { color: #fff; }
+
+/* Dark mode: follows the setting of the visitor's device. The !important ones answer an !important color in the MDL stylesheets. */
+@media (prefers-color-scheme: dark) {
+  .mdl-demo.mdl-color--grey-100 { background-color: #15181b !important; }
+  .mdl-demo.mdl-color-text--grey-700 { color: #c9ced3 !important; }
+  .mdl-demo section.section--footer.mdl-color--white { background-color: #1e2226 !important; }
+  .mdl-demo main a:not(.mdl-button) { color: #5cb8e0; }
+  .mdl-demo .mdl-mega-footer { background-color: #0e1012; }
+  .mdl-demo .mdl-mega-footer a:not(.mdl-button),
+  .mdl-demo .mdl-mega-footer--heading { color: #c9ced3; }
+  .mdl-demo .mdl-card { background-color: #1e2226; }
+  .mdl-demo .mdl-card__supporting-text,
+  .mdl-demo .mdl-list__item,
+  .mdl-demo .mdl-list__item-primary-content .mdl-list__item-sub-title,
+  .mdl-demo .mdl-list__item-icon { color: #c9ced3; }
+  /* The sponsor logos are drawn for a white page. */
+  .sponsor-marquette-wide > .mdl-card__title,
+  .sponsor-mts-wide > .mdl-card__title { background-color: #fff; }
+  .mdl-demo pre,
+  .mdl-demo blockquote { border-color: #4a5057; }
+  .mdl-demo hr { border-top-color: #4a5057; }
+  .fog-screens__lid { background: #4a4f54; }
+  .fog-screens__view { background: #15181b; }
+  .fog-screens__base { background: linear-gradient(#8d9399, #5c6268); }
+  .fog-screens__controls button:hover { background: rgba(255,255,255,.1); }
+}
