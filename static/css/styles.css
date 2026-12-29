@@ -263,7 +263,7 @@ html, body {
 .fog-client video { display: block; width: 100%; height: auto; background: #000; }
 .fog-client__stand { width: 34%; height: 20px; margin: 0 auto; background: linear-gradient(#8d9399 60%, #b4b8bd 60%); clip-path: polygon(36% 0, 64% 0, 66% 60%, 100% 60%, 100% 100%, 0 100%, 0 60%, 34% 60%); }
 .fog-client figcaption { margin-top: 6px; font-size: 13px; line-height: 18px; }
-@media (min-width: 1300px) {
+@media (min-width: 1320px) {
   .fog-client { position: absolute; right: -215px; bottom: -24px; margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .fog-screens__view img { transition: none; } }
