@@ -268,6 +268,10 @@ html, body {
 }
 @media (prefers-reduced-motion: reduce) { .fog-screens__view img { transition: none; } }
 
+/* The donate page: the second button is an outline, so that the sponsor button leads. */
+.donate-section + .donate-section { margin-top: 40px; }
+.mdl-demo main .donate-secondary { border: 1px solid currentColor; color: inherit; }
+
 /* One row of links, and more rows only where the window is narrow. */
 .site-footer { padding: 12px 24px; background: #424242; color: #d6d6d6; font-size: 13px; line-height: 24px; }
 .site-footer ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; margin: 0; padding: 0; list-style: none; }
