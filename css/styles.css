@@ -1,0 +1,312 @@
+html, body {
+  font-family: 'Roboto', 'Helvetica', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+.mdl-demo .mdl-layout__header-row {
+  padding-left: 40px;
+}
+.mdl-demo .mdl-layout.is-small-screen .mdl-layout__header-row h3 {
+  font-size: inherit;
+}
+.mdl-demo .mdl-layout__tab-bar-button {
+  display: none;
+}
+.mdl-demo .mdl-layout.is-small-screen .mdl-layout__tab-bar .mdl-button {
+  display: none;
+}
+.mdl-demo .mdl-layout:not(.is-small-screen) .mdl-layout__tab-bar,
+.mdl-demo .mdl-layout:not(.is-small-screen) .mdl-layout__tab-bar-container {
+  overflow: visible;
+}
+.mdl-demo .mdl-layout__tab-bar-container {
+  height: 64px;
+}
+.mdl-demo .mdl-layout__tab-bar {
+  padding: 0;
+  padding-left: 16px;
+  box-sizing: border-box;
+  height: 100%;
+  width: 100%;
+}
+.mdl-demo .mdl-layout__tab-bar .mdl-layout__tab {
+  height: 64px;
+  line-height: 64px;
+}
+.mdl-demo .mdl-layout__tab-bar .mdl-layout__tab.is-active::after {
+  background-color: white;
+  height: 4px;
+}
+.mdl-demo main > .mdl-layout__tab-panel {
+  padding: 8px;
+  padding-top: 48px;
+}
+.mdl-demo .mdl-card {
+  height: auto;
+  display: flex;
+  flex-direction: column;
+}
+.mdl-demo .mdl-card > * {
+  height: auto;
+}
+.mdl-demo .mdl-card .mdl-card__supporting-text {
+  margin: 40px;
+  flex-grow: 1;
+  padding: 0;
+  color: inherit;
+  width: calc(100% - 80px);
+}
+.mdl-demo.mdl-demo .mdl-card__supporting-text h4 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+.mdl-demo .mdl-card__actions {
+  margin: 0;
+  padding: 4px 40px;
+  color: inherit;
+}
+.mdl-demo .mdl-card__actions a {
+  color: #00BCD4;
+  margin: 0;
+}
+.mdl-demo .mdl-card__actions a:hover,
+.mdl-demo .mdl-card__actions a:active {
+  color: inherit;
+  background-color: transparent;
+}
+.mdl-demo .mdl-card__supporting-text + .mdl-card__actions {
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.mdl-demo .mdl-layout__content section:not(:last-of-type) {
+  position: relative;
+  margin-bottom: 48px;
+}
+.mdl-demo section.section--center {
+  max-width: 860px;
+}
+.mdl-demo #features section.section--center {
+  max-width: 620px;
+}
+.mdl-demo section > header{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mdl-demo section > .section__play-btn {
+  min-height: 200px;
+}
+.mdl-demo section > header > .material-icons {
+  font-size: 3rem;
+}
+.mdl-demo section > button {
+  position: absolute;
+  z-index: 99;
+  top: 8px;
+  right: 8px;
+}
+.mdl-demo section .section__circle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-grow: 0;
+  flex-shrink: 1;
+}
+.mdl-demo section .section__text {
+  flex-grow: 1;
+  flex-shrink: 0;
+  padding-top: 8px;
+}
+.mdl-demo section .section__text h5 {
+  font-size: inherit;
+  margin: 0;
+  margin-bottom: 0.5em;
+}
+.mdl-demo section .section__text a {
+  text-decoration: none;
+}
+.mdl-demo section .section__circle-container > .section__circle-container__circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 32px;
+  margin: 8px 0;
+}
+.mdl-demo section.section--footer .section__circle--big {
+  width: 100px;
+  height: 100px;
+  border-radius: 50px;
+  margin: 8px 32px;
+}
+.mdl-demo .is-small-screen section.section--footer .section__circle--big {
+  width: 50px;
+  height: 50px;
+  border-radius: 25px;
+  margin: 8px 16px;
+}
+.mdl-demo section.section--footer {
+  padding: 64px 0;
+  margin: 0 -8px -8px -8px;
+}
+.mdl-demo section.section--center .section__text:not(:last-child) {
+  border-bottom: 1px solid rgba(0,0,0,.13);
+}
+.mdl-demo .mdl-card .mdl-card__supporting-text > h3:first-child {
+  margin-bottom: 24px;
+}
+
+.mdl-demo .toc {
+  border-left: 4px solid #C1EEF4;
+  margin: 24px;
+  padding: 0;
+  padding-left: 8px;
+  display: flex;
+  flex-direction: column;
+}
+.mdl-demo .toc h4 {
+  font-size: 0.9rem;
+  margin-top: 0;
+}
+.mdl-demo .toc a {
+  color: #4DD0E1;
+  text-decoration: none;
+  font-size: 16px;
+  line-height: 28px;
+  display: block;
+}
+.mdl-demo .mdl-menu__container {
+  z-index: 99;
+}
+
+.sponsor-marquette-wide > .mdl-card__title {
+  color: #fff;
+  height: 176px;
+  background: url('../images/sponsors/marquette.png') center / cover;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.sponsor-mts-wide > .mdl-card__title {
+  color: #fff;
+  height: 176px;
+  background: url('../images/sponsors/mts.png') center / cover;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+
+.mdl-layout__content {
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-flex-flow: column nowrap;
+  -ms-flex-flow: column nowrap;
+  flex-flow: column nowrap;
+ }
+
+ .mdl-layout__content > *:not(.mdl-layout-spacer) {
+ -webkit-flex: none;
+ -ms-flex: none;
+ flex: none;
+ }
+
+ .big-feature-icon > {
+   width:100%;
+   height:100%;
+ }
+/* News pages (added with the Hugo site). Ghost image cards fill the column. */
+.news-item { margin-bottom: 1.5em; }
+.news-post img { max-width: 100%; height: auto; }
+.news-post pre { overflow-x: auto; }
+/* The FOG screens on the home page (js/screens.js). The laptop is drawn here, so it is sharp at any size. */
+.fog-screens__desk { position: relative; }
+.fog-screens { max-width: 860px; margin: 0 auto; text-align: center; }
+.fog-screens__lid {
+  margin: 0 7%;
+  padding: 2.2% 1.8% 2.4%;
+  background: #3c4043;
+  border-radius: 14px 14px 0 0;
+}
+.fog-screens__view { position: relative; aspect-ratio: 1720 / 1075; background: #fff; overflow: hidden; }
+.fog-screens__view img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity .6s;
+}
+.fog-screens__view img.is-shown { opacity: 1; }
+.fog-screens__base {
+  height: 16px;
+  background: linear-gradient(#e3e5e8, #b4b8bd);
+  border-radius: 2px 2px 14px 14px;
+}
+.fog-screens__controls { margin-top: 20px; }
+.fog-screens__controls[hidden] { display: none; }
+.fog-screens__controls button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.fog-screens__controls button:hover { background: rgba(0,0,0,.06); }
+.fog-screens__pick[aria-current] { border-bottom-color: currentColor; font-weight: 500; }
+.fog-screens__pause .material-icons { font-size: 20px; vertical-align: middle; }
+.fog-screens__note { margin: 8px 0 0; font-size: 13px; }
+/* The small computer: below the laptop, or beside it where the window has the room. */
+.fog-client { width: 270px; margin: 24px auto 0; }
+.fog-client__screen { padding: 8px; background: #24272a; border-radius: 8px; }
+.fog-client video { display: block; width: 100%; height: auto; background: #000; }
+.fog-client__stand { width: 34%; height: 20px; margin: 0 auto; background: linear-gradient(#8d9399 60%, #b4b8bd 60%); clip-path: polygon(36% 0, 64% 0, 66% 60%, 100% 60%, 100% 100%, 0 100%, 0 60%, 34% 60%); }
+.fog-client figcaption { margin-top: 6px; font-size: 13px; line-height: 18px; }
+@media (min-width: 1320px) {
+  .fog-client { position: absolute; right: -215px; bottom: -24px; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .fog-screens__view img { transition: none; } }
+
+/* The donate page: the second button is an outline, so that the sponsor button leads. */
+.donate-section + .donate-section { margin-top: 40px; }
+.mdl-demo main .donate-secondary { border: 1px solid currentColor; color: inherit; }
+
+/* One row of links, and more rows only where the window is narrow. */
+.site-footer { padding: 12px 24px; background: #424242; color: #d6d6d6; font-size: 13px; line-height: 24px; }
+.site-footer ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; margin: 0; padding: 0; list-style: none; }
+.mdl-demo main .site-footer li a { color: inherit; font-weight: 400; text-decoration: none; }
+.mdl-demo main .site-footer li a:hover, .mdl-demo main .site-footer li a:focus { color: #fff; text-decoration: underline; }
+
+/* The other header links were too faint to read well (3.0:1). */
+.mdl-demo .mdl-layout__tab-bar .mdl-layout__tab { color: rgba(255,255,255,.88); }
+.mdl-demo .mdl-layout__tab-bar .mdl-layout__tab.is-active { color: #fff; }
+
+/* The MDL selection color is light, so selected light text could not be read. */
+.hljs::selection, .hljs ::selection { background: #1f5f82; color: #fff; }
+
+/* Dark mode: follows the setting of the visitor's device. The !important ones answer an !important color in the MDL stylesheets. */
+@media (prefers-color-scheme: dark) {
+  ::selection { background: #1f5f82; color: #fff; }
+  .mdl-demo.mdl-color--grey-100 { background-color: #15181b !important; }
+  .mdl-demo.mdl-color-text--grey-700 { color: #c9ced3 !important; }
+  .mdl-demo section.section--footer.mdl-color--white { background-color: #1e2226 !important; }
+  .mdl-demo main a:not(.mdl-button) { color: #5cb8e0; }
+  .site-footer { background: #0e1012; color: #c9ced3; }
+  .mdl-demo .mdl-card { background-color: #1e2226; }
+  .mdl-demo .mdl-card__supporting-text,
+  .mdl-demo .mdl-list__item,
+  .mdl-demo .mdl-list__item-primary-content .mdl-list__item-sub-title,
+  .mdl-demo .mdl-list__item-icon { color: #c9ced3; }
+  /* The sponsor logos are drawn for a white page. */
+  .sponsor-marquette-wide > .mdl-card__title,
+  .sponsor-mts-wide > .mdl-card__title { background-color: #fff; }
+  .mdl-demo pre,
+  .mdl-demo blockquote { border-color: #4a5057; }
+  .mdl-demo hr { border-top-color: #4a5057; }
+  .fog-screens__lid { background: #4a4f54; }
+  .fog-screens__view { background: #15181b; }
+  .fog-client__screen { background: #4a4f54; }
+  .fog-screens__base { background: linear-gradient(#8d9399, #5c6268); }
+  .fog-screens__controls button:hover { background: rgba(255,255,255,.1); }
+}
